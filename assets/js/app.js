@@ -33,6 +33,27 @@
   }, { rootMargin: '200px' });
   $$('video[data-clip]').forEach(v => videoObs.observe(v));
 
+  /* ---------- Sous-titres du processus sur les vidéos ---------- */
+  $$('.cap').forEach(cap => {
+    const fig = cap.closest('.clip'), v = $('video', fig);
+    if (!v) return;
+    const caps = JSON.parse(cap.dataset.caps), k = $('.cap__k', cap), t = $('.cap__t', cap);
+    let cur = -1;
+    const set = i => {
+      if (i === cur) return;
+      const first = cur === -1; cur = i;
+      cap.classList.add('is-swap');
+      setTimeout(() => { k.textContent = caps[i][2]; t.textContent = caps[i][3]; cap.classList.remove('is-swap'); }, first ? 0 : 250);
+    };
+    set(0);
+    v.addEventListener('playing', () => fig.classList.add('is-playing'));
+    v.addEventListener('timeupdate', () => {
+      const tm = v.currentTime, i = Math.max(0, caps.findIndex(c => tm >= c[0] && tm < c[1]));
+      set(i);
+      cap.style.setProperty('--p', (tm / (v.duration || 10) * 100) + '%');
+    });
+  });
+
   /* ---------- Révélations au défilement ---------- */
   const revObs = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('is-in'); revObs.unobserve(e.target); }
