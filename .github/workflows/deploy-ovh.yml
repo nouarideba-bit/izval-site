@@ -1,0 +1,50 @@
+# Met en ligne le site sur l'hébergement OVH d'izval.com à chaque mise à jour de la branche main.
+# Le mot de passe n'est jamais écrit ici : il est lu dans le secret GitHub OVH_SFTP_PASSWORD
+# (Settings > Secrets and variables > Actions).
+name: Mise en ligne OVH
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-ovh
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SFTP_HOST: ftp.cluster129.hosting.ovh.net
+      SFTP_USER: izvalcw
+      SFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
+    steps:
+      - name: Vérifier que le mot de passe est configuré
+        run: |
+          if [ -z "$SFTP_PASSWORD" ]; then
+            echo "::error::Le secret OVH_SFTP_PASSWORD n'est pas configuré dans GitHub."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Construire le site
+        run: |
+          npm ci
+          npm run build
+
+      - name: Envoyer dist/ dans www sur OVH (SFTP)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp -u "$SFTP_USER","$SFTP_PASSWORD" "sftp://$SFTP_HOST" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            mirror --reverse --delete --verbose --exclude-glob .ovhconfig --exclude-glob .htaccess dist/ www/;
+            bye
+          "
