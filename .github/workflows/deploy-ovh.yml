@@ -3,9 +3,9 @@
 # (Settings > Secrets and variables > Actions).
 name: Mise en ligne OVH
 
+# Désactivé le 07/12/2026 : le site est publié sur GitHub Pages (deploy-pages.yml).
+# Pour réactiver OVH, remettre le bloc « push: branches: [main] » ci-dessous.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
