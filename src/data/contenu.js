@@ -384,3 +384,40 @@ export const MENTIONS = {
   simulateur:
     'Les montants affichés par le simulateur sont calculés uniquement à partir des chiffres saisis par le visiteur et restent sur son écran. Ils sont indicatifs et ne constituent ni une offre ni un engagement de résultat.',
 }
+
+// Comparatif « Le vrai coût de la mesure » : repères publics, prix le plus bas retenu à chaque fois.
+// Sources : Mission Transition Écologique (plateforme de l'État), Bpifrance (Diag Décarbon'Action),
+// ordre de grandeur constaté en cabinet en 2026 (Projet Celsius), article L. 229-25 du Code de l'environnement.
+export const PRIX_PUBLIC = true // à confirmer par adam : afficher « dès 29 € HT par mois et par établissement »
+export const PRIX_IZVAL_MOIS = 29
+
+export const COUT_MESURE = {
+  eyebrow: 'Le vrai coût de la mesure',
+  titre: 'Un bilan carbone classique coûte cher. IZVAL coûte peu et rapporte gros.',
+  texte:
+    'Un bilan classique donne une seule photo par an, après des semaines de collecte. IZVAL mesure chaque mois, sans saisie. Comparez, avec des repères publics prudents.',
+  types: [
+    {
+      id: 'tpe', nom: 'TPE & commerce', sites: 1, bilan: 2000,
+      repere: 'Plateforme logicielle : 2 000 à 5 000 €, collecte et saisie faites par vos équipes.',
+      source: 'Mission Transition Écologique',
+    },
+    {
+      id: 'pme', nom: 'PME', sites: 1, bilan: 6000,
+      repere: 'Bilan complet en cabinet : environ 10 000 €, ou 6 000 € HT après l’aide de 40 % du Diag Décarbon’Action.',
+      source: 'Mission Transition Écologique, Bpifrance',
+    },
+    {
+      id: 'eti', nom: 'ETI & multi-sites', sites: 5, bilan: 10000,
+      repere: 'En cabinet : 10 000 à 30 000 € HT selon le nombre de sites et la profondeur du scope 3.',
+      source: 'Ordre de grandeur constaté en 2026 (Projet Celsius)',
+    },
+    {
+      id: 'groupe', nom: 'Grand groupe', sites: 20, bilan: 30000, libelle: 'par bilan, repère public prudent (aucun barème pour les grands groupes)',
+      repere: 'Au-delà de 500 salariés, bilan réglementaire (BEGES) obligatoire, amende jusqu’à 50 000 € en cas de manquement. Aucun barème public : nous retenons la borne haute des repères publics pour plusieurs sites.',
+      source: 'Code de l’environnement, art. L. 229-25 ; Projet Celsius',
+    },
+  ],
+  avertissement:
+    'Repères publics de prix d’un bilan carbone, sans barème officiel ; le prix le plus bas de chaque fourchette est retenu (pour un grand groupe, faute de barème, la borne haute des repères multi-sites). Le temps passé par vos équipes à collecter les données n’est pas compté, ce qui avantage le bilan classique.',
+}

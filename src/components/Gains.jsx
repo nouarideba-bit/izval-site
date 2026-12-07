@@ -3,6 +3,8 @@ import { AnimatePresence, animate, motion, useInView } from 'framer-motion'
 import { Clock, FileCheck2, Gem, PiggyBank, Play, RotateCcw, ShieldCheck, Users } from 'lucide-react'
 import { GAINS } from '../data/contenu'
 import { EnTete, Reveal, ease, euros, nombre } from './ui'
+import CoutMesure from './CoutMesure'
+import { PRIX_IZVAL_MOIS, PRIX_PUBLIC } from '../data/contenu'
 
 const ICONES = { PiggyBank, Clock, FileCheck2, Users, ShieldCheck, Gem }
 
@@ -88,6 +90,7 @@ export default function Gains() {
   const [dechets, setDechets] = useState(12000)
   const [heures, setHeures] = useState(120)
   const [tauxH, setTauxH] = useState(45)
+  const [nbSites, setNbSites] = useState(1)
   const [rE, setRE] = useState(10)
   const [rA, setRA] = useState(3)
   const [rD, setRD] = useState(15)
@@ -100,8 +103,9 @@ export default function Gains() {
     const ecoE = (energie * rE) / 100, ecoA = (achats * rA) / 100, ecoD = (dechets * rD) / 100
     const temps = heures * tauxH
     const factures = ecoE + ecoA + ecoD
-    return { ecoE, ecoA, ecoD, temps, factures, total: factures + temps, mensuelSans: (energie + achats + dechets) / 12 }
-  }, [energie, achats, dechets, heures, tauxH, rE, rA, rD])
+    const cout = nbSites * PRIX_IZVAL_MOIS * 12
+    return { ecoE, ecoA, ecoD, temps, factures, total: factures + temps, mensuelSans: (energie + achats + dechets) / 12, cout, roi: (factures + temps) / Math.max(cout, 1) }
+  }, [energie, achats, dechets, heures, tauxH, rE, rA, rD, nbSites])
 
   const cumul = RAMPE.slice(0, mois).reduce((s, k) => s + (r.factures / 12) * k + r.temps / 12, 0)
 
@@ -135,6 +139,8 @@ export default function Gains() {
           })}
         </div>
 
+        <CoutMesure />
+
         <div id="simulateur" className="mt-20 scroll-mt-24">
           <Reveal>
             <div className="text-center">
@@ -152,6 +158,7 @@ export default function Gains() {
                 <Champ label="Énergie (électricité, gaz, carburant)" suffixe="€ / an" valeur={energie} onChange={setEnergie} />
                 <Champ label="Achats de matières ou marchandises" suffixe="€ / an" valeur={achats} onChange={setAchats} pas={10000} />
                 <Champ label="Collecte et traitement des déchets" suffixe="€ / an" valeur={dechets} onChange={setDechets} />
+                <Champ label="Nombre de sites ou d’établissements" suffixe="sites" valeur={nbSites} onChange={(v) => setNbSites(Math.max(1, v))} pas={1} />
                 <div className="grid grid-cols-2 gap-3">
                   <Champ label="Heures de collecte carbone" suffixe="h / an" valeur={heures} onChange={setHeures} pas={10} />
                   <Champ label="Coût d’une heure" suffixe="€" valeur={tauxH} onChange={setTauxH} pas={5} />
@@ -202,6 +209,12 @@ export default function Gains() {
                 <span className="text-sm text-platine">Gain annuel en rythme de croisière</span>
                 <span className="font-display text-2xl font-semibold text-or"><Compteur valeur={r.total} /></span>
               </div>
+              {PRIX_PUBLIC && (
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emeraude/40 bg-emeraude/[0.07] p-4">
+                  <span className="text-sm text-platine">Pour un abonnement IZVAL de <span className="font-semibold text-white">{euros(r.cout)}</span> par an, chaque euro investi rapporte</span>
+                  <span className="font-display text-2xl font-semibold text-emeraude"><Compteur valeur={r.roi} format={(v) => `${nombre(v, v < 10 ? 1 : 0)} €`} /></span>
+                </div>
+              )}
               <p className="mt-2 text-xs text-slate-500">Soit {nombre(r.mensuelSans ? (r.factures / (r.mensuelSans * 12)) * 100 : 0, 1)} % de vos dépenses, plus {nombre(heures)} heures rendues à vos équipes.</p>
             </div>
           </div>
