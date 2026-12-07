@@ -388,7 +388,7 @@ export const MENTIONS = {
 // Comparatif « Le vrai coût de la mesure » : repères publics, prix le plus bas retenu à chaque fois.
 // Sources : Mission Transition Écologique (plateforme de l'État), Bpifrance (Diag Décarbon'Action),
 // ordre de grandeur constaté en cabinet en 2026 (Projet Celsius), article L. 229-25 du Code de l'environnement.
-export const PRIX_PUBLIC = true // à confirmer par adam : afficher « dès 29 € HT par mois et par établissement »
+export const PRIX_PUBLIC = true // validé par adam le 07/12/2026 : « dès 29 € HT par mois et par établissement »
 export const PRIX_IZVAL_MOIS = 29
 
 export const COUT_MESURE = {
