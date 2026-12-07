@@ -1,0 +1,56 @@
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('./assets/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-nuit text-white font-sans antialiased; text-rendering: optimizeLegibility; }
+  ::selection { background: rgba(0,230,118,.28); color: #fff; }
+  :focus-visible { outline: 2px solid #00E676; outline-offset: 3px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  .glass { @apply bg-white/5 backdrop-blur-lg border border-white/10; }
+  .container-iz { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .eyebrow { @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-emeraude; }
+  .titre { @apply font-display text-3xl font-semibold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-5xl; }
+  .texte { @apply text-base leading-relaxed text-brume sm:text-lg; }
+  .grad-or { background: linear-gradient(100deg, #FBBF24 0%, #FDE68A 35%, #E2E8F0 70%, #FBBF24 100%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: brillance 7s linear infinite; }
+  .grad-em { background: linear-gradient(100deg, #00E676, #7CFFB9 50%, #E2E8F0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .btn-or { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-nuit transition will-change-transform; background: linear-gradient(120deg, #FBBF24, #FDE68A 50%, #E2E8F0); box-shadow: 0 10px 40px -12px rgba(251,191,36,.6); }
+  .btn-or:hover { transform: translateY(-1px); box-shadow: 0 14px 50px -12px rgba(251,191,36,.8); }
+  .btn-em { @apply inline-flex items-center justify-center gap-2 rounded-full bg-emeraude px-6 py-3 text-sm font-semibold text-nuit transition hover:brightness-110; box-shadow: 0 10px 40px -14px rgba(0,230,118,.7); }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-lg transition hover:border-emeraude/60 hover:bg-white/10; }
+  .champ { @apply w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-emeraude/70 focus:bg-white/[0.07]; }
+}
+
+@keyframes brillance { to { background-position: 200% center; } }
+@keyframes grille { to { background-position: 0 64px, 64px 0; } }
+
+.fond-grille {
+  background-image:
+    linear-gradient(to bottom, rgba(148,163,184,.07) 1px, transparent 1px),
+    linear-gradient(to right, rgba(148,163,184,.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: grille 9s linear infinite;
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 30%, #000 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 30%, #000 30%, transparent 78%);
+}
+@media (prefers-reduced-motion: reduce) { .fond-grille, .grad-or { animation: none; } }
+
+input[type='range'] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(90deg,#00E676 var(--p,50%), rgba(255,255,255,.12) var(--p,50%)); }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 4px solid #00E676; box-shadow: 0 0 18px rgba(0,230,118,.6); cursor: pointer; }
+input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 4px solid #00E676; cursor: pointer; }
+select.champ option { background: #0E1316; color: #fff; }

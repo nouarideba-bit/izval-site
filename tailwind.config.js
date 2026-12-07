@@ -1,20 +1,27 @@
-/** Design system IZVAL pour Tailwind CSS */
-module.exports = {
-  content: ['./index.html', './assets/js/**/*.js'],
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        carbone: '#0A0D10', carbone2: '#0F1418', carbone3: '#141B21',
-        emeraude: '#00E676', cyan: '#00B0FF', izorange: '#EF8025',
+        nuit: '#090C0E',
+        nuit2: '#0E1316',
+        cyan: '#00B0FF',
+        brume: '#94A3B8',
+        emeraude: '#00E676',
+        or: '#FBBF24',
+        platine: '#E2E8F0',
+        izorange: '#EF8025',
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
       },
-      borderRadius: { izval: '20px' },
-      transitionTimingFunction: { izval: 'cubic-bezier(.2,.7,.2,1)' },
+      boxShadow: {
+        halo: '0 0 60px -10px rgba(0,230,118,.45)',
+        or: '0 0 50px -12px rgba(251,191,36,.55)',
+      },
     },
   },
-  corePlugins: { preflight: false },
   plugins: [],
-};
+}

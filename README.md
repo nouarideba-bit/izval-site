@@ -1,27 +1,30 @@
 # Site vitrine IZVAL
 
-Site statique (HTML, Tailwind CSS, JavaScript sans dépendance) qui présente le procédé breveté IZVAL : capter à la source la donnée carbone de chaque activité, la comparer à une référence scellée, la faire vérifier par un tiers et récompenser la réduction.
+Site d'une page qui présente le procédé breveté IZVAL : capter à la source la donnée carbone de chaque activité, la comparer à la propre référence de chaque site, la faire vérifier par un tiers et transformer la réduction prouvée en valeur.
 
-## Structure
+Construit avec React, Tailwind CSS, Lucide React et Framer Motion, puis exporté en fichiers statiques : aucun serveur applicatif n'est nécessaire.
 
-- `index.html` : la page d'accueil (8 sections : navigation, hero, preuves, scrollytelling, secteurs, terrain, simulateur, unités de fidélité, comparatif, brevet, sécurité, appel à l'action).
-- `src/input.css` : source Tailwind CSS (design system IZVAL).
-- `tailwind.config.js` : couleurs, polices et courbes d'animation de la marque.
-- `assets/css/style.css` : CSS compilé, c'est lui que le site charge.
-- `assets/js/app.js` : animations (prisme en canvas, scrollytelling, compteurs, révélations) et simulateur.
-- `assets/video/` : emplacements des vidéos `rue-paris.mp4`, `cuisine-pesee.mp4`, `paiement-carte.mp4`. Tant qu'un fichier manque, le site affiche une illustration à sa place.
-- `assets/fonts/` : Space Grotesk et Inter, hébergées avec le site (aucun appel à Google).
+## Sections
 
-## Modifier le style
+Hero (schéma vivant du Noyau Breveté) · L'Exclusivité (le procédé pas à pas) · L'Ère Décarbonée (manifeste) · Tous les Secteurs (8 secteurs) · Ce que gagnent les entreprises (simulateur « Une année avec IZVAL ») · Sur le terrain (3 vidéos sous-titrées) · Votre Profil (4 profils) · Le Nouveau Standard (comparatif) · Confiance · Contact par profil.
+
+## Où changer quoi
+
+- `src/data/contenu.js` : **tous les textes** du site, et l'adresse `CONTACT_EMAIL` qui reçoit les demandes du formulaire.
+- `src/components/` : une section par fichier.
+- `public/video/` et `public/img/` : vidéos et images.
+- `tailwind.config.js` : couleurs de la marque.
+
+## Travailler sur le site
 
 ```bash
 npm install
-npm run build   # recompile assets/css/style.css
-npm run dev     # recompile à chaque modification
+npm run dev      # aperçu local avec rechargement
+npm run build    # génère le site final dans dist/
 ```
 
-## Mettre en ligne
+## Mettre en ligne chez OVH
 
-Le site n'a besoin d'aucun serveur applicatif : il suffit de copier `index.html` et le dossier `assets/` à la racine de l'hébergement (dossier `www` chez OVH).
+Copier **le contenu** du dossier `dist/` (index.html, assets/, img/, video/) dans le dossier `www` de l'hébergement.
 
-Toutes les données chiffrées affichées sur le site sont fictives et servent à la démonstration.
+Le formulaire ouvre la messagerie du visiteur avec un message déjà rédigé (site statique, sans serveur). Les montants du simulateur sont calculés à partir des chiffres saisis par le visiteur.

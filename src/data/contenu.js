@@ -1,0 +1,363 @@
+// Tout le texte du site, en un seul endroit, pour le relire et le corriger facilement.
+// Règles de contenu public : « procédé breveté » (demande déposée, non délivrée),
+// « vérifiée par un tiers » (jamais « certifiée »), aucun chiffre de marché inventé,
+// aucun détail de l'algorithme ni des revendications.
+
+// Adresse qui reçoit les demandes du formulaire : à confirmer par adam.
+export const CONTACT_EMAIL = 'contact@izval.fr'
+
+export const NAV = [
+  { id: 'exclusivite', label: "L'Exclusivité" },
+  { id: 'manifeste', label: "L'Ère Décarbonée" },
+  { id: 'secteurs', label: 'Tous les Secteurs' },
+  { id: 'profils', label: 'Votre Profil' },
+]
+
+export const HERO = {
+  badge: 'Brevet déposé • Sans équivalent connu',
+  titre: ['La donnée carbone de chaque activité.', 'Captée à la source.', 'Sans équivalent.'],
+  sousTitre:
+    "IZVAL lit la donnée là où elle naît (compteurs, caisses, factures, capteurs), la compare à la propre référence de chaque site, la fait vérifier par un tiers et transforme la réduction prouvée en valeur pour l'entreprise et pour ses clients.",
+  entrees: ['Industrie', 'Transport', 'Numérique', 'Bâtiment'],
+  sorties: ['Mesurée à la source', 'Comparée à sa référence', 'Vérifiée par un tiers'],
+  preuves: [
+    { titre: 'Procédé breveté', texte: "Demande de brevet déposée à l'INPI en octobre 2026" },
+    { titre: 'Zéro saisie', texte: 'La donnée arrive seule, depuis les outils déjà en place' },
+    { titre: 'Preuve mensuelle', texte: 'Chaque mois, pas une fois par an' },
+  ],
+}
+
+export const EXCLUSIVITE = {
+  eyebrow: "L'Exclusivité",
+  titre: 'Un procédé breveté qui passe de l’estimation à la preuve.',
+  texte:
+    "La plupart des outils carbone calculent à partir de moyennes et de déclarations. IZVAL part de la donnée réelle de chaque activité et ne compte que la réduction démontrée. Ce procédé fait l'objet d'une demande de brevet déposée à l'INPI en octobre 2026.",
+  etapes: [
+    {
+      n: '01',
+      titre: 'Captée à la source',
+      texte:
+        'Compteurs d’énergie, caisses enregistreuses, factures électroniques, télématique, balances connectées : la donnée est lue directement dans les systèmes existants, sans ressaisie.',
+    },
+    {
+      n: '02',
+      titre: 'Comparée à sa propre référence',
+      texte:
+        'Chaque site est comparé à sa propre histoire, scellée avant la première mesure, et non à une moyenne nationale. Seul l’écart réel compte.',
+    },
+    {
+      n: '03',
+      titre: 'Vérifiée par un tiers',
+      texte:
+        'Un vérificateur indépendant contrôle la réduction avant toute valorisation. Les incertitudes sont décomptées, jamais ajoutées.',
+    },
+    {
+      n: '04',
+      titre: 'Transformée en valeur',
+      texte:
+        'La réduction prouvée devient une valeur concrète : un pilotage fiable pour l’entreprise, une récompense pour ses clients, une preuve pour ses partenaires.',
+    },
+  ],
+  confidentiel:
+    "Le détail du procédé reste confidentiel jusqu'à la publication de la demande. Le dossier brevet est présenté sur rendez-vous, sous accord de confidentialité.",
+}
+
+export const MANIFESTE = {
+  eyebrow: "L'Ère Décarbonée",
+  titre: "L'air du temps : La bascule historique",
+  intro:
+    "Pendant des décennies, le carbone s'est estimé : une moyenne par secteur, un tableur une fois par an, un chiffre que personne ne pouvait vérifier. Cette époque se termine.",
+  temps: [
+    { label: 'Hier', titre: 'Estimer', texte: 'Des facteurs moyens appliqués à des volumes approximatifs. Un bilan annuel, déjà ancien le jour de sa publication.' },
+    { label: "Aujourd'hui", titre: 'Déclarer', texte: 'La directive européenne CSRD, les donneurs d’ordre et les financeurs demandent des données traçables, site par site.' },
+    { label: 'Demain', titre: 'Prouver', texte: 'Seule compte la réduction mesurée, vérifiée et datée. Celui qui la prouve en premier en tire la valeur.' },
+  ],
+  citation:
+    'La question n’est plus « combien émettez-vous en moyenne ? », mais « que pouvez-vous prouver, ce mois-ci, sur ce site ? ».',
+  conclusion:
+    "IZVAL est conçu pour ce moment : une infrastructure qui rend la preuve automatique, pour que la décarbonation devienne un gain partagé entre l'entreprise, ses clients et son territoire.",
+}
+
+export const SECTEURS = [
+  {
+    id: 'industrie',
+    nom: 'Industrie & Production',
+    icone: 'Factory',
+    accroche: 'Chaque ligne, chaque site, chaque mois.',
+    probleme:
+      'Les émissions sont reconstituées après coup à partir de factures consolidées et de facteurs moyens. Impossible de savoir quelle ligne, quel atelier ou quel réglage a réellement fait baisser l’empreinte.',
+    capte: [
+      'Énergie par site et par ligne, depuis les compteurs',
+      'Achats de matières, depuis les factures électroniques',
+      'Rebuts et déchets, depuis les pesées',
+      'Volumes produits, depuis les systèmes de production',
+    ],
+    gain: 'Une empreinte par unité produite, suivie chaque mois, et des réductions démontrées atelier par atelier.',
+  },
+  {
+    id: 'transport',
+    nom: 'Transport, Logistique & Mobilité',
+    icone: 'Truck',
+    accroche: 'Du dernier kilomètre au fret longue distance.',
+    probleme:
+      'Le carburant se lit sur des relevés épars, les kilomètres à vide restent invisibles et la recharge électrique échappe souvent au suivi. Le transport de marchandises et les déplacements professionnels sont estimés, rarement mesurés.',
+    capte: [
+      'Carburant et recharge, depuis les cartes et les bornes',
+      'Kilomètres et charge transportée, depuis la télématique',
+      'Taux de remplissage et trajets à vide',
+      'Énergie des entrepôts et des plateformes',
+    ],
+    gain: 'Une empreinte par tonne-kilomètre ou par livraison, et la preuve chiffrée de chaque optimisation de flotte ou de tournée.',
+  },
+  {
+    id: 'numerique',
+    nom: 'Numérique & IA',
+    icone: 'Cpu',
+    accroche: 'Rendre visible ce que le cloud cache.',
+    probleme:
+      'Les usages de calcul et d’intelligence artificielle progressent vite, mais leur consommation reste noyée dans des factures cloud globales. Personne ne sait ce que coûte en carbone un service ou un modèle.',
+    capte: [
+      'Énergie des serveurs et des salles informatiques',
+      'Consommation cloud, depuis les relevés des fournisseurs',
+      'Temps de calcul par service ou par modèle',
+      'Parc d’équipements et durée de vie',
+    ],
+    gain: 'Une empreinte par service numérique, et la preuve des gains obtenus en optimisant le code, l’hébergement ou les modèles.',
+  },
+  {
+    id: 'batiment',
+    nom: 'Bâtiment & Immobilier',
+    icone: 'Building2',
+    accroche: 'Le patrimoine, mesuré en continu.',
+    probleme:
+      'Un diagnostic ponctuel tous les dix ans, des compteurs rarement relevés, des travaux dont on ne mesure jamais l’effet réel. La performance d’un bâtiment reste une promesse.',
+    capte: [
+      'Électricité, gaz et chaleur, depuis les compteurs communicants (avec accord)',
+      'Eau, depuis les relevés',
+      'Occupation et usages des surfaces',
+      'Travaux réalisés, depuis les factures',
+    ],
+    gain: 'Une empreinte par mètre carré occupé, et l’effet réel de chaque rénovation démontré mois après mois.',
+  },
+  {
+    id: 'agro',
+    nom: 'Agriculture & Agroalimentaire',
+    icone: 'Wheat',
+    accroche: 'De la parcelle à la transformation.',
+    probleme:
+      'Les intrants, l’énergie des machines et les pertes sont suivis dans des outils séparés. Les efforts des exploitations et des transformateurs restent difficiles à démontrer à leurs clients.',
+    capte: [
+      'Intrants, depuis les factures d’achat',
+      'Carburant et énergie des machines et des bâtiments',
+      'Pertes et coproduits, depuis les pesées',
+      'Volumes livrés et transformés',
+    ],
+    gain: 'Une empreinte par tonne produite, et des réductions prouvées que l’on peut présenter à ses acheteurs.',
+  },
+  {
+    id: 'restauration',
+    nom: 'Restauration & Hôtellerie',
+    icone: 'UtensilsCrossed',
+    premier: true,
+    accroche: 'Premier terrain : les cafés, hôtels et restaurants parisiens.',
+    probleme:
+      'Les établissements n’ont ni le temps ni les outils pour mesurer leur empreinte. Leurs efforts quotidiens, du tri des biodéchets à la sobriété énergétique, ne sont ni vus ni récompensés.',
+    capte: [
+      'Couverts et nuitées, depuis la caisse et le logiciel de réservation',
+      'Achats, depuis les factures électroniques',
+      'Énergie et eau, depuis les compteurs',
+      'Biodéchets, depuis une balance connectée en temps réel',
+    ],
+    gain: 'Une empreinte par client servi, une réduction prouvée chaque mois, et des clients récompensés qui reviennent dans le réseau.',
+  },
+  {
+    id: 'luxe',
+    nom: 'Luxe & Retail',
+    icone: 'Gem',
+    accroche: 'L’exigence de la preuve, jusqu’en boutique.',
+    probleme:
+      'Les clients exigent des engagements tangibles. Les boutiques, entrepôts et vitrines consomment, mais leurs progrès se racontent sans se démontrer.',
+    capte: [
+      'Énergie des boutiques, vitrines et réserves, depuis les compteurs',
+      'Ventes, depuis les caisses',
+      'Emballages et flux logistiques, depuis les factures',
+      'Retours et invendus, depuis les systèmes de stock',
+    ],
+    gain: 'Une empreinte par vente, des engagements démontrés boutique par boutique, et des clients récompensés de leur fidélité.',
+  },
+  {
+    id: 'commerce',
+    nom: 'Commerce & Services',
+    icone: 'Store',
+    accroche: 'Le commerce de proximité et les services du quotidien.',
+    probleme:
+      'Commerces de quartier, agences, cabinets, salles de sport : des milliers de petits sites dont l’empreinte n’est jamais mesurée, faute de temps et d’outils adaptés.',
+    capte: [
+      'Tickets et prestations, depuis la caisse',
+      'Achats, depuis les factures électroniques',
+      'Énergie et eau, depuis les compteurs',
+      'Déchets, depuis les pesées ou les bons de collecte',
+    ],
+    gain: 'Une mesure clé en main, sans saisie, et une réduction prouvée qui devient un argument auprès des clients du quartier.',
+  },
+]
+
+export const SECURITE = {
+  eyebrow: 'Confiance',
+  titre: 'Une preuve n’a de valeur que si elle est inattaquable.',
+  points: [
+    { icone: 'Lock', titre: 'Données chiffrées', texte: 'Chiffrées en transit et au repos, accessibles au strict nécessaire.' },
+    { icone: 'Fingerprint', titre: 'Référence scellée', texte: 'La référence de chaque site est horodatée avant la première mesure : impossible de la retoucher après coup.' },
+    { icone: 'UserCheck', titre: 'Consentement explicite', texte: 'Les données de compteurs et de paiement ne sont lues qu’avec l’accord de leur titulaire, conformément au RGPD.' },
+    { icone: 'ScanSearch', titre: 'Contrôle indépendant', texte: 'Un vérificateur tiers contrôle la réduction avant toute valorisation.' },
+  ],
+}
+
+export const PROFILS = [
+  {
+    id: 'groupes',
+    nom: 'Grands Groupes & Industriels',
+    court: 'Grand Groupe',
+    icone: 'Landmark',
+    titre: 'Une donnée carbone traçable, de chaque site au rapport de durabilité.',
+    points: [
+      { titre: 'Collecte automatisée pour la CSRD', texte: 'Conçu pour alimenter le reporting de durabilité avec une donnée traçable jusqu’à sa source, sans campagne de collecte manuelle.' },
+      { titre: 'Pilotage multi-sites', texte: 'Chaque site comparé à sa propre référence : vous voyez où la réduction est réelle, et où elle ne l’est pas encore.' },
+      { titre: 'Avantage concurrentiel', texte: 'Une réduction vérifiée par un tiers à présenter à vos clients, vos donneurs d’ordre et vos financeurs.' },
+    ],
+    cta: 'Demander une démonstration privée',
+  },
+  {
+    id: 'pme',
+    nom: 'PME & Acteurs Locaux',
+    court: 'PME',
+    icone: 'Store',
+    titre: 'Clé en main. Aucune saisie. Une valeur qui reste sur le territoire.',
+    points: [
+      { titre: 'Simplicité clé en main', texte: 'Raccordement à vos outils existants (caisse, factures, compteurs) et tableau de bord prêt à l’emploi.' },
+      { titre: 'Zéro saisie', texte: 'La donnée arrive seule. Vous gardez votre temps pour votre métier.' },
+      { titre: 'Valeur locale', texte: 'Vos clients sont récompensés dans un réseau d’établissements de votre ville : ce que vous réduisez vous ramène du monde.' },
+    ],
+    cta: 'Rejoindre le premier réseau',
+  },
+  {
+    id: 'tech',
+    nom: 'Partenaires Tech & Intégrateurs',
+    court: 'Partenaire Tech',
+    icone: 'Plug',
+    titre: 'La brique brevetée de preuve carbone, à intégrer dans vos solutions.',
+    points: [
+      { titre: 'API d’intégration', texte: 'Une interface pensée pour se brancher sur les caisses, ERP, plateformes énergie et outils métiers que vos clients utilisent déjà.' },
+      { titre: 'Brique brevetée sous licence', texte: 'Ajoutez la preuve de réduction à votre offre sans réinventer la méthode, dans le cadre d’une licence.' },
+      { titre: 'Sécurité dès la conception', texte: 'Données chiffrées, accès au strict nécessaire, consentement explicite pour les données de compteurs.' },
+    ],
+    cta: 'Devenir partenaire intégrateur',
+  },
+  {
+    id: 'investisseurs',
+    nom: 'Investisseurs & Fonds CleanTech',
+    court: 'Investisseur',
+    icone: 'TrendingUp',
+    titre: 'Un actif de propriété intellectuelle au cœur d’une transition portée par la réglementation.',
+    points: [
+      { titre: 'Un besoin qui s’impose', texte: 'Les obligations de reporting et les attentes des clients poussent toutes les entreprises vers une donnée carbone vérifiable.' },
+      { titre: 'Une avance protégée', texte: 'Une demande de brevet déposée à l’INPI en octobre 2026 protège le procédé au cœur du modèle.' },
+      { titre: 'Un modèle extensible', texte: 'Une même infrastructure, déployée d’abord à Paris dans la restauration, conçue pour s’étendre secteur par secteur.' },
+    ],
+    cta: 'Recevoir la présentation sous NDA',
+  },
+]
+
+export const COMPARATIF = {
+  eyebrow: 'Le Nouveau Standard',
+  titre: "L'Ancien Monde vs La Révolution Brevetée",
+  lignes: [
+    { critere: 'Origine de la donnée', ancien: 'Moyennes sectorielles et estimations', nouveau: 'Captée à la source, dans les systèmes existants' },
+    { critere: 'Fréquence', ancien: 'Un bilan par an', nouveau: 'Une mesure chaque mois' },
+    { critere: 'Point de comparaison', ancien: 'Une moyenne nationale', nouveau: 'La propre référence scellée de chaque site' },
+    { critere: 'Preuve', ancien: 'Déclarative', nouveau: 'Vérifiée par un tiers indépendant' },
+    { critere: 'Effort demandé', ancien: 'Tableurs, relances, consultants', nouveau: 'Zéro saisie' },
+    { critere: 'Incertitude', ancien: 'Rarement affichée', nouveau: 'Décomptée avant toute valorisation' },
+    { critere: 'Résultat', ancien: 'Un coût de conformité', nouveau: 'Une réduction prouvée qui crée de la valeur' },
+    { critere: 'Les clients', ancien: 'Absents', nouveau: 'Récompensés et fidélisés' },
+  ],
+}
+
+export const TERRAIN = {
+  eyebrow: 'Sur le terrain',
+  titre: 'Le procédé, en situation réelle.',
+  texte: 'Trois moments du premier déploiement, dans la restauration parisienne : mesurer, récompenser, faire réseau.',
+  clips: [
+    {
+      id: 'cuisine-pesee',
+      titre: 'Mesurer sans effort',
+      gain: 'Pour l’établissement',
+      caps: [
+        [0, 3.4, '1 · Mesurer', 'Fin de service : le bac de biodéchets part sur la balance.'],
+        [3.4, 6.8, 'Zéro saisie', 'La balance connectée envoie le poids en temps réel. Caisse, factures et compteurs suivent seuls.'],
+        [6.8, 99, 'Ce que gagne l’établissement', 'Sa réduction est prouvée chaque mois face à sa propre référence, et vérifiée par un tiers.'],
+      ],
+    },
+    {
+      id: 'paiement-carte',
+      titre: 'Récompenser au paiement',
+      gain: 'Pour le client',
+      caps: [
+        [0, 3.4, '2 · Récompenser', 'Le client paie par carte, comme d’habitude.'],
+        [3.4, 6.8, 'Aucune application', 'Ses unités de fidélité sont liées à sa carte et créditées au paiement.'],
+        [6.8, 99, 'Ce que gagne le client', 'Une vraie remise, à utiliser dans tout le réseau.'],
+      ],
+    },
+    {
+      id: 'rue-paris',
+      titre: 'Faire réseau',
+      gain: 'Pour les entreprises',
+      caps: [
+        [0, 5, '3 · Faire réseau', 'Les unités gagnées ici se dépensent dans tout établissement du réseau parisien.'],
+        [5, 99, 'Ce que gagnent les entreprises', 'Chaque euro financé repose sur une réduction vérifiée. Les établissements gagnent des clients qui reviennent.'],
+      ],
+    },
+  ],
+}
+
+// Simulateur : valeurs de référence FICTIVES, à visée d'illustration uniquement.
+export const SIMU = {
+  // tCO2e par site et par mois (illustratif), avec l'unité de comparaison du secteur.
+  industrie: { ref: 42, unite: 'par tonne produite' },
+  transport: { ref: 28, unite: 'par tonne-kilomètre' },
+  numerique: { ref: 9, unite: 'par service numérique' },
+  batiment: { ref: 6, unite: 'par m² occupé' },
+  agro: { ref: 18, unite: 'par tonne produite' },
+  restauration: { ref: 3.2, unite: 'par client servi' },
+  luxe: { ref: 7.5, unite: 'par vente' },
+  commerce: { ref: 2.4, unite: 'par client servi' },
+}
+
+export const CONTACT = {
+  eyebrow: "Accéder à l'innovation",
+  titre: 'Une démonstration privée. Ou le dossier brevet, sous NDA.',
+  texte:
+    'Dites-nous qui vous êtes : nous vous répondons avec la démonstration adaptée à votre profil. Le dossier brevet est remis après signature d’un accord de confidentialité.',
+  demandes: ['Une démonstration privée', 'Le dossier brevet (sous NDA)', 'Un premier échange'],
+}
+
+export const GAINS = {
+  eyebrow: 'Ce que gagnent les entreprises',
+  titre: 'Moins de coûts. Plus de preuves. Des clients qui reviennent.',
+  texte:
+    "Réduire son empreinte n'est pas qu'une obligation : c'est d'abord de l'énergie, de la matière et des déchets en moins sur les factures. IZVAL montre où se trouvent ces gains, les prouve chaque mois et les transforme en valeur.",
+  cartes: [
+    { icone: 'PiggyBank', titre: 'Des économies sur les factures', texte: 'Chaque kilowattheure, chaque kilo de matière ou de déchet évité est un euro qui reste dans l’entreprise. La mesure par site montre exactement où agir.' },
+    { icone: 'Clock', titre: 'Du temps rendu aux équipes', texte: 'Fini les campagnes de collecte, les tableurs et les relances : la donnée arrive seule, depuis les outils déjà en place.' },
+    { icone: 'FileCheck2', titre: 'Un reporting prêt à l’emploi', texte: 'Une donnée traçable jusqu’à sa source, conçue pour la CSRD, les bilans carbone et les questionnaires des donneurs d’ordre.' },
+    { icone: 'Users', titre: 'Des clients fidélisés', texte: 'Les clients sont récompensés quand l’entreprise réduit son empreinte. Ils reviennent, et recommandent les établissements du réseau.' },
+    { icone: 'ShieldCheck', titre: 'Une preuve qui ouvre des portes', texte: 'Une réduction vérifiée par un tiers, à présenter à une banque, un assureur ou dans un appel d’offres, avec votre accord.' },
+    { icone: 'Gem', titre: 'Une réduction qui prend de la valeur', texte: 'La réduction prouvée peut être soutenue par des financeurs partenaires : l’effort de l’entreprise devient un actif, plus seulement un coût.' },
+  ],
+  calcul: {
+    titre: 'Calculez vos gains, sur vos propres chiffres',
+    texte: 'Entrez vos dépenses annuelles et l’objectif de réduction. Le calcul reste sur votre écran : rien n’est envoyé.',
+    avertissement:
+      'Calcul indicatif réalisé sur les chiffres que vous saisissez. Il ne constitue pas une promesse de résultat : la réduction réelle est mesurée site par site, puis vérifiée par un tiers.',
+  },
+}
