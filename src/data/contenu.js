@@ -168,7 +168,7 @@ export const SECTEURS = [
       'Énergie et eau, depuis les compteurs',
       'Biodéchets, depuis une balance connectée en temps réel',
     ],
-    gain: 'Une empreinte par client servi, une réduction prouvée chaque mois, et des clients récompensés qui reviennent dans le réseau.',
+    gain: 'Une empreinte par client servi, une réduction prouvée chaque mois, et des clients récompensés qui reviennent dans tout le réseau IZVAL.',
   },
   {
     id: 'luxe',
@@ -236,9 +236,9 @@ export const PROFILS = [
     points: [
       { titre: 'Simplicité clé en main', texte: 'Raccordement à vos outils existants (caisse, factures, compteurs) et tableau de bord prêt à l’emploi.' },
       { titre: 'Zéro saisie', texte: 'La donnée arrive seule. Vous gardez votre temps pour votre métier.' },
-      { titre: 'Valeur locale', texte: 'Vos clients sont récompensés dans un réseau d’établissements de votre ville : ce que vous réduisez vous ramène du monde.' },
+      { titre: 'Valeur locale', texte: 'Vos clients sont récompensés dans tout le réseau IZVAL, à commencer par les établissements de votre ville : ce que vous réduisez vous ramène du monde.' },
     ],
-    cta: 'Rejoindre le premier réseau',
+    cta: 'Rejoindre le réseau IZVAL',
   },
   {
     id: 'tech',
@@ -305,7 +305,7 @@ export const TERRAIN = {
       caps: [
         [0, 3.4, '2 · Récompenser', 'Le client paie par carte, comme d’habitude.'],
         [3.4, 6.8, 'Aucune application', 'Ses unités de fidélité sont liées à sa carte et créditées au paiement.'],
-        [6.8, 99, 'Ce que gagne le client', 'Une vraie remise, à utiliser dans tout le réseau.'],
+        [6.8, 99, 'Ce que gagne le client', 'Une vraie remise, à utiliser dans tout le réseau IZVAL.'],
       ],
     },
     {
@@ -313,7 +313,7 @@ export const TERRAIN = {
       titre: 'Faire réseau',
       gain: 'Pour les entreprises',
       caps: [
-        [0, 5, '3 · Faire réseau', 'Les unités gagnées ici se dépensent dans tout établissement du réseau parisien.'],
+        [0, 5, '3 · Faire réseau', 'Les unités gagnées ici se dépensent dans tout le réseau IZVAL.'],
         [5, 99, 'Ce que gagnent les entreprises', 'Chaque euro financé repose sur une réduction vérifiée. Les établissements gagnent des clients qui reviennent.'],
       ],
     },
@@ -350,7 +350,7 @@ export const GAINS = {
     { icone: 'PiggyBank', titre: 'Des économies sur les factures', texte: 'Chaque kilowattheure, chaque kilo de matière ou de déchet évité est un euro qui reste dans l’entreprise. La mesure par site montre exactement où agir.' },
     { icone: 'Clock', titre: 'Du temps rendu aux équipes', texte: 'Fini les campagnes de collecte, les tableurs et les relances : la donnée arrive seule, depuis les outils déjà en place.' },
     { icone: 'FileCheck2', titre: 'Un reporting prêt à l’emploi', texte: 'Une donnée traçable jusqu’à sa source, conçue pour la CSRD, les bilans carbone et les questionnaires des donneurs d’ordre.' },
-    { icone: 'Users', titre: 'Des clients fidélisés', texte: 'Les clients sont récompensés quand l’entreprise réduit son empreinte. Ils reviennent, et recommandent les établissements du réseau.' },
+    { icone: 'Users', titre: 'Des clients fidélisés', texte: 'Les clients sont récompensés quand l’entreprise réduit son empreinte. Ils reviennent, et recommandent les établissements du réseau IZVAL.' },
     { icone: 'ShieldCheck', titre: 'Une preuve qui ouvre des portes', texte: 'Une réduction vérifiée par un tiers, à présenter à une banque, un assureur ou dans un appel d’offres, avec votre accord.' },
     { icone: 'Gem', titre: 'Une réduction qui prend de la valeur', texte: 'La réduction prouvée peut être soutenue par des financeurs partenaires : l’effort de l’entreprise devient un actif, plus seulement un coût.' },
   ],
