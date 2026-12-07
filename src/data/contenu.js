@@ -361,3 +361,26 @@ export const GAINS = {
       'Calcul indicatif réalisé sur les chiffres que vous saisissez. Il ne constitue pas une promesse de résultat : la réduction réelle est mesurée site par site, puis vérifiée par un tiers.',
   },
 }
+
+// Mentions légales (loi pour la confiance dans l'économie numérique, art. 6).
+// À compléter dès l'immatriculation : capital social et numéro RCS d'IZVAL SAS.
+export const MENTIONS = {
+  editeur: [
+    'IZVAL SAS, société par actions simplifiée en cours d’immatriculation au registre du commerce et des sociétés de Paris.',
+    'Siège social : 58, rue de Ponthieu, 75008 Paris, France.',
+    `Contact : ${CONTACT_EMAIL}`,
+    'Directeur de la publication : Nouari DEBA, Président.',
+  ],
+  hebergeur: [
+    'OVH SAS, 2, rue Kellermann, 59100 Roubaix, France.',
+    'Site : www.ovhcloud.com',
+  ],
+  propriete:
+    'L’ensemble des contenus de ce site (textes, visuels, animations, vidéos, marque et logo IZVAL) est la propriété d’IZVAL ou fait l’objet d’une autorisation d’utilisation. Toute reproduction, représentation ou adaptation, totale ou partielle, sans autorisation écrite préalable est interdite. Le procédé présenté fait l’objet d’une demande de brevet déposée à l’Institut national de la propriété industrielle (INPI).',
+  donnees:
+    'Le formulaire de contact ne transmet aucune donnée à un serveur : il prépare un message dans la messagerie du visiteur, qui choisit de l’envoyer. Les informations reçues (nom, organisation, adresse e-mail, message) servent uniquement à répondre à la demande, ne sont ni cédées ni revendues, et sont conservées au plus trois ans après le dernier échange. Conformément au règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, chacun dispose d’un droit d’accès, de rectification, d’effacement, d’opposition et de limitation, à exercer à l’adresse de contact ci-dessus. Une réclamation peut être adressée à la CNIL (www.cnil.fr).',
+  cookies:
+    'Ce site n’utilise aucun cookie ni aucun outil de mesure d’audience ou de publicité. Les polices de caractères et les vidéos sont hébergées avec le site : aucune donnée n’est transmise à un tiers lors de la visite.',
+  simulateur:
+    'Les montants affichés par le simulateur sont calculés uniquement à partir des chiffres saisis par le visiteur et restent sur son écran. Ils sont indicatifs et ne constituent ni une offre ni un engagement de résultat.',
+}

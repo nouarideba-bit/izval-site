@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { AlertTriangle, ArrowRight, Building2, CheckCircle2, Cpu, Factory, Gem, Radio, Store, Truck, UtensilsCrossed, Wheat } from 'lucide-react'
 import { SECTEURS } from '../data/contenu'
 import { EnTete } from './ui'
+import Scene3D from './Scene3D'
 
 export const ICONES_SECTEUR = { Factory, Truck, Cpu, Building2, Wheat, UtensilsCrossed, Gem, Store }
 
@@ -13,8 +14,12 @@ export default function Secteurs() {
   return (
     <section id="secteurs" className="relative py-24 sm:py-32">
       <div className="container-iz">
+        <div className="grid items-center gap-6 lg:grid-cols-[1fr_0.9fr]">
         <EnTete eyebrow="Tous les Secteurs" titre="Une seule infrastructure. Chaque activité, mesurée à sa source."
           texte="Choisissez un secteur : voici le problème d’aujourd’hui, et la donnée qu’IZVAL capte pour le résoudre." />
+          <Scene3D nom="globe" label="Animation 3D : un globe sombre parcouru de fibres lumineuses émeraude et cyan qui relient des pôles d’activité du monde entier."
+            className="mx-auto aspect-square w-full max-w-[460px] [mask-image:radial-gradient(circle_at_50%_50%,#000_52%,transparent_70%)]" />
+        </div>
         <div role="tablist" aria-label="Secteurs" className="mt-12 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {SECTEURS.map((x) => {
             const I = ICONES_SECTEUR[x.icone]

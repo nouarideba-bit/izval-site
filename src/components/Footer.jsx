@@ -18,7 +18,7 @@ export default function Footer() {
         </nav>
       </div>
       <div className="container-iz mt-10 flex flex-col gap-2 border-t border-white/5 pt-6 text-xs text-slate-500 sm:flex-row sm:justify-between">
-        <span>© {new Date().getFullYear()} IZVAL. Tous droits réservés.</span>
+        <span>© {new Date().getFullYear()} IZVAL. Tous droits réservés. · <a href="#mentions-legales" className="underline-offset-2 hover:text-white hover:underline">Mentions légales</a></span>
         <span>Procédé breveté&nbsp;: demande de brevet déposée à l’INPI. Les montants du simulateur dépendent des chiffres saisis.</span>
       </div>
     </footer>

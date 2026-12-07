@@ -12,6 +12,7 @@ import Comparatif from './components/Comparatif'
 import Securite from './components/Securite'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import MentionsLegales from './components/MentionsLegales'
 import { PROFILS } from './data/contenu'
 
 export default function App() {
@@ -34,6 +35,7 @@ export default function App() {
         <Contact profil={profil} setProfil={setProfil} />
       </main>
       <Footer />
+      <MentionsLegales />
     </>
   )
 }

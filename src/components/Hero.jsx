@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, FileLock2, Gauge } from 'lucide-react'
 import { HERO } from '../data/contenu'
-import NoyauSchema from './NoyauSchema'
+import PrismeHero from './PrismeHero'
 import { ease } from './ui'
 
 export default function Hero() {
@@ -35,7 +35,7 @@ export default function Hero() {
           </motion.div>
         </div>
         <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.3, ease }}>
-          <NoyauSchema />
+          <PrismeHero />
         </motion.div>
       </div>
 
