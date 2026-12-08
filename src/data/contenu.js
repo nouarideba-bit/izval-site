@@ -5,8 +5,8 @@
 // la Base Empreinte, elle ne vérifie pas les réductions des entreprises), jamais « certifiée », aucun chiffre de marché inventé,
 // aucun détail de l'algorithme ni des revendications.
 
-// Adresse qui reçoit les demandes du formulaire : à confirmer par adam.
-export const CONTACT_EMAIL = 'contact@izval.fr'
+// Adresse qui reçoit les demandes du formulaire (choisie par adam le 08/12/2026).
+export const CONTACT_EMAIL = 'contact@izval.com'
 
 export const NAV = [
   { id: 'exclusivite', label: 'Le procédé' },
