@@ -394,30 +394,74 @@ export const PRIX_PUBLIC = true // validé par adam le 07/12/2026 : « dès 29 �
 export const PRIX_IZVAL_MOIS = 29
 
 export const COUT_MESURE = {
-  eyebrow: 'Le vrai coût de la mesure',
-  titre: 'Un bilan carbone classique coûte cher. IZVAL coûte peu et rapporte gros.',
+  eyebrow: 'Votre profil, votre bilan',
+  titre: 'Votre bilan carbone aujourd’hui. Et ce qu’IZVAL change dès le premier mois.',
   texte:
-    'Un bilan classique donne une seule photo par an, après des semaines de collecte. IZVAL mesure chaque mois, sans saisie. Comparez, avec des repères publics prudents.',
+    'Choisissez votre profil : comment vous faites votre bilan aujourd’hui, ce qu’IZVAL vous apporte concrètement, et ce que ça coûte, avec des repères publics prudents.',
   types: [
     {
       id: 'tpe', nom: 'TPE & commerce', sites: 1, bilan: 2000,
       repere: 'Plateforme logicielle : 2 000 à 5 000 €, collecte et saisie faites par vos équipes.',
       source: 'Mission Transition Écologique',
+      accroche: 'Le premier pas sans effort, pour moins d’un euro par jour.',
+      aujourdhui: [
+        'Le plus souvent, aucun bilan : pas d’obligation légale, ni le temps ni le budget pour un cabinet.',
+        'Quand un client, une banque ou un grossiste le demande : un calculateur en ligne rempli à la main, à partir de moyennes.',
+        'Les factures d’énergie, d’achats et de déchets s’empilent, sans savoir où agir.',
+      ],
+      izval: [
+        'La caisse, les factures et les compteurs déjà en place sont raccordés : rien à saisir, rien à apprendre.',
+        'Chaque mois, un rapport clair : ce que l’établissement émet, ce qu’il a réduit, ce qu’il a économisé.',
+        'Les clients sont récompensés quand l’empreinte baisse : la démarche devient un argument de fidélité.',
+      ],
     },
     {
       id: 'pme', nom: 'PME', sites: 1, bilan: 6000,
       repere: 'Bilan complet en cabinet : environ 10 000 €, ou 6 000 € HT après l’aide de 40 % du Diag Décarbon’Action.',
       source: 'Mission Transition Écologique, Bpifrance',
+      accroche: 'Le bilan que vos clients réclament, tenu à jour chaque mois.',
+      aujourdhui: [
+        'Un bilan volontaire, souvent fait avec un cabinet ou le Diag Décarbon’Action de Bpifrance, quand un donneur d’ordre ou un appel d’offres l’exige.',
+        'Des semaines à rassembler factures et tableurs, une fois par an au mieux.',
+        'Un plan d’actions remis, puis plus aucune mesure pour savoir s’il fonctionne.',
+      ],
+      izval: [
+        'La donnée part des outils existants (factures électroniques, comptabilité, compteurs) : le bilan se tient à jour seul.',
+        'Chaque action est vérifiée le mois suivant, face à la propre référence de l’entreprise.',
+        'Une donnée traçable pour répondre aux donneurs d’ordre, aux appels d’offres, à la banque et à l’assureur.',
+      ],
     },
     {
       id: 'eti', nom: 'ETI & multi-sites', sites: 5, bilan: 10000,
       repere: 'En cabinet : 10 000 à 30 000 € HT selon le nombre de sites et la profondeur du scope 3.',
       source: 'Ordre de grandeur constaté en 2026 (Projet Celsius)',
+      accroche: 'Fini la campagne de collecte : chaque site mesuré, chaque mois.',
+      aujourdhui: [
+        'Au-delà de 500 salariés, un bilan GES réglementaire (BEGES) à publier tous les 4 ans sur la plateforme de l’ADEME, avec un plan de transition.',
+        'Une campagne de collecte site par site : chaque responsable remplit son tableur, le siège consolide et relance.',
+        'Un total consolidé qui ne dit pas quel site progresse et lequel décroche.',
+      ],
+      izval: [
+        'Chaque site est raccordé une fois, puis mesuré chaque mois, sans campagne de collecte.',
+        'Un tableau de bord multi-sites : chaque établissement comparé à sa propre référence.',
+        'Entre deux BEGES, un suivi continu : le prochain bilan se prépare sur une donnée déjà traçable.',
+      ],
     },
     {
       id: 'groupe', nom: 'Grand groupe', sites: 20, bilan: 30000, libelle: 'par bilan, repère public prudent (aucun barème pour les grands groupes)',
       repere: 'Au-delà de 500 salariés, bilan réglementaire (BEGES) obligatoire, amende jusqu’à 50 000 € en cas de manquement. Aucun barème public : nous retenons la borne haute des repères publics pour plusieurs sites.',
       source: 'Code de l’environnement, art. L. 229-25 ; Projet Celsius',
+      accroche: 'De l’estimation à la preuve, sur tout le périmètre.',
+      aujourdhui: [
+        'Un BEGES tous les 4 ans et, au-delà de 1 000 salariés et 450 M€ de chiffre d’affaires, un reporting de durabilité CSRD (seuils fixés par la directive Omnibus I de 2026).',
+        'Cabinets et plateformes alimentés par des centaines de contributeurs, puis revus par les auditeurs.',
+        'Une grande part des émissions estimée par ratios monétaires, difficile à défendre face aux auditeurs et aux investisseurs.',
+      ],
+      izval: [
+        'Une donnée traçable jusqu’à sa source, conçue pour alimenter le BEGES et le reporting de durabilité.',
+        'Des centaines de sites suivis chaque mois, chacun face à sa propre référence scellée.',
+        'La mesure réelle remplace les moyennes partout où la donnée existe : énergie, achats, déchets, flotte.',
+      ],
     },
   ],
   avertissement:

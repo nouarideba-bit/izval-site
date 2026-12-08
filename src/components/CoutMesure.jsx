@@ -43,14 +43,16 @@ export default function CoutMesure() {
           className="mt-5 grid gap-4 lg:grid-cols-[1fr_auto_1fr] lg:items-stretch">
           <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400"><Camera size={15} /> Bilan carbone classique</div>
-            <div className="mt-4 font-display text-4xl font-semibold text-slate-200 sm:text-5xl">{euros(type.bilan)}</div>
-            <div className="mt-1 text-sm text-slate-500">{type.libelle || 'par bilan, au prix le plus bas du marché'}</div>
-            <ul className="mt-6 space-y-2.5 text-sm text-slate-400">
-              <li className="flex gap-2.5"><X size={16} className="mt-0.5 shrink-0 text-slate-600" />Une seule photo par an, déjà ancienne à sa sortie</li>
-              <li className="flex gap-2.5"><X size={16} className="mt-0.5 shrink-0 text-slate-600" />Des semaines de collecte, de relances et de tableurs</li>
-              <li className="flex gap-2.5"><X size={16} className="mt-0.5 shrink-0 text-slate-600" />Une estimation à partir de moyennes</li>
+            <div className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Comment vous faites aujourd’hui</div>
+            <ul className="mt-3 space-y-2.5 text-sm text-slate-400">
+              {type.aujourdhui.map((t) => (
+                <li key={t} className="flex gap-2.5"><X size={16} className="mt-0.5 shrink-0 text-slate-600" />{t}</li>
+              ))}
             </ul>
-            <p className="mt-6 border-t border-white/10 pt-4 text-xs leading-relaxed text-slate-500">{type.repere} <span className="italic">Source : {type.source}.</span></p>
+            <div className="mt-6 border-t border-white/10 pt-5 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Ce que ça coûte</div>
+            <div className="mt-2 font-display text-4xl font-semibold text-slate-200 sm:text-5xl">{euros(type.bilan)}</div>
+            <div className="mt-1 text-sm text-slate-500">{type.libelle || 'par bilan, au prix le plus bas du marché'}</div>
+            <p className="mt-4 text-xs leading-relaxed text-slate-500">{type.repere} <span className="italic">Source : {type.source}.</span></p>
           </div>
 
           <div className="flex items-center justify-center">
@@ -69,25 +71,28 @@ export default function CoutMesure() {
 
           <div className="relative overflow-hidden rounded-3xl border border-emeraude/40 bg-emeraude/[0.06] p-6 shadow-halo sm:p-8">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-emeraude"><Sparkles size={15} /> Avec IZVAL</div>
+            <p className="mt-4 font-display text-xl font-semibold leading-snug text-white">{type.accroche}</p>
+            <div className="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-emeraude">Ce qu’IZVAL change, concrètement</div>
+            <ul className="mt-3 space-y-2.5 text-sm text-platine">
+              <li className="flex gap-2.5"><CalendarDays size={16} className="mt-0.5 shrink-0 text-emeraude" />Une mesure chaque mois : 12 par an au lieu d’une photo annuelle</li>
+              {type.izval.map((t) => (
+                <li key={t} className="flex gap-2.5"><Check size={16} className="mt-0.5 shrink-0 text-emeraude" />{t}</li>
+              ))}
+            </ul>
+            <div className="mt-6 border-t border-emeraude/20 pt-5 text-xs font-semibold uppercase tracking-[0.18em] text-emeraude">Ce que ça coûte</div>
             {PRIX_PUBLIC ? (
               <>
-                <div className="mt-4 font-display text-4xl font-semibold sm:text-5xl"><span className="grad-em">{euros(c.izval)}</span></div>
+                <div className="mt-2 font-display text-4xl font-semibold sm:text-5xl"><span className="grad-em">{euros(c.izval)}</span></div>
                 <div className="mt-1 text-sm text-brume">par an pour {nombre(n)} {n > 1 ? 'sites' : 'site'}, soit {euros(PRIX_IZVAL_MOIS)} HT par mois et par site</div>
               </>
             ) : (
               <>
-                <div className="mt-4 font-display text-4xl font-semibold sm:text-5xl"><span className="grad-em">Sur devis</span></div>
+                <div className="mt-2 font-display text-4xl font-semibold sm:text-5xl"><span className="grad-em">Sur devis</span></div>
                 <div className="mt-1 text-sm text-brume">un abonnement mensuel, sans mission de conseil</div>
               </>
             )}
-            <ul className="mt-6 space-y-2.5 text-sm text-platine">
-              <li className="flex gap-2.5"><CalendarDays size={16} className="mt-0.5 shrink-0 text-emeraude" />Une mesure chaque mois : 12 par an au lieu d’une</li>
-              <li className="flex gap-2.5"><Check size={16} className="mt-0.5 shrink-0 text-emeraude" />Zéro saisie : la donnée arrive seule, à la source</li>
-              <li className="flex gap-2.5"><Check size={16} className="mt-0.5 shrink-0 text-emeraude" />Comparée à la propre référence de chaque site</li>
-              <li className="flex gap-2.5"><Check size={16} className="mt-0.5 shrink-0 text-emeraude" />Et surtout : elle montre où sont vos économies</li>
-            </ul>
             {PRIX_PUBLIC && (
-              <p className="mt-6 border-t border-emeraude/20 pt-4 text-xs text-brume">
+              <p className="mt-4 text-xs text-brume">
                 Coût par mesure : <span className="font-semibold text-white">{euros(c.parMesureIz)}</span> avec IZVAL, contre <span className="font-semibold text-white">{euros(c.parMesureBilan)}</span> pour une photo annuelle.
               </p>
             )}
