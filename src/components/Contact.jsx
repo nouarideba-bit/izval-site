@@ -4,16 +4,17 @@ import { CheckCircle2, FileLock2, Send } from 'lucide-react'
 import { CONTACT, CONTACT_EMAIL, PROFILS } from '../data/contenu'
 import { EnTete } from './ui'
 
-// Site statique (OVH) : pas de serveur. L'envoi ouvre la messagerie du visiteur,
-// avec un message déjà rédigé vers l'adresse CONTACT_EMAIL.
+// Site statique : la demande est transmise par FormSubmit (formsubmit.co), qui la relaie par e-mail
+// à CONTACT_EMAIL. Au tout premier envoi, FormSubmit écrit à cette adresse pour faire confirmer
+// l'activation. En cas d'échec, on retombe sur la messagerie du visiteur (mailto).
 export default function Contact({ profil, setProfil }) {
   const [f, setF] = useState({ nom: '', societe: '', email: '', demande: CONTACT.demandes[0], message: '', accord: false })
   const [erreurs, setErreurs] = useState({})
-  const [envoye, setEnvoye] = useState(false)
+  const [envoye, setEnvoye] = useState(false) // false | 'envoi' | 'ok' | 'mail'
   useEffect(() => { setEnvoye(false) }, [profil])
   const maj = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }))
 
-  const envoyer = (e) => {
+  const envoyer = async (e) => {
     e.preventDefault()
     const er = {}
     if (!f.nom.trim()) er.nom = 'Indiquez votre nom.'
@@ -24,8 +25,20 @@ export default function Contact({ profil, setProfil }) {
     if (Object.keys(er).length) return
     const sujet = `IZVAL · ${f.demande} · ${profil}`
     const corps = [`Profil : ${profil}`, `Demande : ${f.demande}`, `Nom : ${f.nom}`, `Organisation : ${f.societe}`, `E-mail : ${f.email}`, '', f.message].join('\n')
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`
-    setEnvoye(true)
+    setEnvoye('envoi')
+    try {
+      const rep = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _subject: sujet, _template: 'table', _captcha: 'false', Profil: profil, Demande: f.demande, Nom: f.nom, Organisation: f.societe, email: f.email, Contexte: f.message || '—' }),
+      })
+      const json = await rep.json().catch(() => ({}))
+      if (!rep.ok || json.success === 'false' || json.success === false) throw new Error('envoi')
+      setEnvoye('ok')
+    } catch {
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`
+      setEnvoye('mail')
+    }
   }
 
   const Err = ({ k }) => (erreurs[k] ? <span className="mt-1 block text-xs text-izorange">{erreurs[k]}</span> : null)
@@ -73,12 +86,14 @@ export default function Contact({ profil, setProfil }) {
             J’accepte qu’IZVAL utilise ces informations pour répondre à ma demande. Elles ne sont ni revendues ni utilisées à d’autres fins.
           </label>
           <Err k="accord" />
-          <button type="submit" className="btn-or mt-6 w-full !py-3.5"><Send size={16} /> Envoyer ma demande</button>
+          <button type="submit" disabled={envoye === 'envoi'} className="btn-or mt-6 w-full !py-3.5 disabled:opacity-60"><Send size={16} /> {envoye === 'envoi' ? 'Envoi en cours…' : 'Recevoir ma démonstration'}</button>
           <AnimatePresence>
-            {envoye && (
+            {(envoye === 'ok' || envoye === 'mail') && (
               <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-4 flex items-start gap-2 text-sm text-platine" role="status">
                 <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-emeraude" />
-                Votre messagerie s’ouvre avec la demande prête à partir. Si rien ne s’ouvre, écrivez-nous à {CONTACT_EMAIL}.
+                {envoye === 'ok'
+                  ? 'Merci, votre demande est bien partie. Nous vous répondons sous 48 heures ouvrées.'
+                  : `Votre messagerie s’ouvre avec la demande prête à partir. Si rien ne s’ouvre, écrivez-nous à ${CONTACT_EMAIL}.`}
               </motion.p>
             )}
           </AnimatePresence>

@@ -30,8 +30,8 @@ export default function Hero() {
             {HERO.sousTitre}
           </motion.p>
           <motion.div className="mt-9 flex flex-col gap-3 sm:flex-row" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.9, ease }}>
-            <a href="#exclusivite" className="btn-or"><FileLock2 size={17} /> Découvrir le brevet</a>
-            <a href="#simulateur" className="btn-ghost"><Gauge size={17} /> Tester le simulateur <ArrowRight size={16} /></a>
+            <a href="#simulateur" className="btn-or"><Gauge size={17} /> Calculer mes économies</a>
+            <a href="#contact" className="btn-ghost"><FileLock2 size={17} /> Demander ma démo gratuite <ArrowRight size={16} /></a>
           </motion.div>
         </div>
         <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.3, ease }}>

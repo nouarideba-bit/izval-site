@@ -10,6 +10,7 @@ import Terrain from './components/Terrain'
 import Profils from './components/Profils'
 import Comparatif from './components/Comparatif'
 import Securite from './components/Securite'
+import Faq from './components/Faq'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import MentionsLegales from './components/MentionsLegales'
@@ -32,6 +33,7 @@ export default function App() {
         <Profils onChoisir={setProfil} />
         <Comparatif />
         <Securite />
+        <Faq />
         <Contact profil={profil} setProfil={setProfil} />
       </main>
       <Footer />

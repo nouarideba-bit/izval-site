@@ -41,7 +41,7 @@ export default function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <a href="#contact" className="btn-or hidden !px-5 !py-2.5 sm:inline-flex">
-            Accéder à l'innovation <ArrowUpRight size={16} />
+            Demander ma démo <ArrowUpRight size={16} />
           </a>
           <button
             type="button"
@@ -70,7 +70,7 @@ export default function Header() {
               </a>
             ))}
             <a href="#contact" onClick={() => setOuvert(false)} className="btn-or mt-2 w-full">
-              Accéder à l'innovation <ArrowUpRight size={16} />
+              Demander ma démo <ArrowUpRight size={16} />
             </a>
           </motion.nav>
         )}

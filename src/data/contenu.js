@@ -14,10 +14,10 @@ export const NAV = [
 ]
 
 export const HERO = {
-  badge: 'Brevet déposé • Sans équivalent connu',
-  titre: ['La donnée carbone de chaque activité.', 'Captée à la source.', 'Sans équivalent.'],
+  badge: 'Brevet déposé • Dès 29 € HT par mois',
+  titre: ['Prouvez votre réduction carbone', 'chaque mois. Sans rien saisir.', 'Dès 29 € par mois.'],
   sousTitre:
-    "IZVAL lit la donnée là où elle naît (compteurs, caisses, factures, capteurs), la compare à la propre référence de chaque site, la fait vérifier par un tiers et transforme la réduction prouvée en valeur pour l'entreprise et pour ses clients.",
+    'IZVAL se branche sur votre caisse, vos factures et vos compteurs, mesure votre empreinte réelle et récompense vos clients quand elle baisse.',
   entrees: ['Industrie', 'Transport', 'Numérique', 'Bâtiment'],
   sorties: ['Mesurée à la source', 'Comparée à sa référence', 'Vérifiée par un tiers'],
   preuves: [
@@ -64,7 +64,7 @@ export const EXCLUSIVITE = {
 
 export const MANIFESTE = {
   eyebrow: "L'Ère Décarbonée",
-  titre: "L'air du temps : La bascule historique",
+  titre: 'Pourquoi la mesure carbone passe de l’estimation à la preuve',
   intro:
     "Pendant des décennies, le carbone s'est estimé : une moyenne par secteur, un tableur une fois par an, un chiffre que personne ne pouvait vérifier. Cette époque se termine.",
   temps: [
@@ -270,7 +270,7 @@ export const PROFILS = [
 
 export const COMPARATIF = {
   eyebrow: 'Le Nouveau Standard',
-  titre: "L'Ancien Monde vs La Révolution Brevetée",
+  titre: 'Bilan carbone classique ou mesure IZVAL : ce qui change',
   lignes: [
     { critere: 'Origine de la donnée', ancien: 'Moyennes sectorielles et estimations', nouveau: 'Captée à la source, dans les systèmes existants' },
     { critere: 'Fréquence', ancien: 'Un bilan par an', nouveau: 'Une mesure chaque mois' },
@@ -335,7 +335,7 @@ export const SIMU = {
 
 export const CONTACT = {
   eyebrow: "Accéder à l'innovation",
-  titre: 'Une démonstration privée. Ou le dossier brevet, sous NDA.',
+  titre: 'Voyez IZVAL sur vos propres sites.',
   texte:
     'Dites-nous qui vous êtes : nous vous répondons avec la démonstration adaptée à votre profil. Le dossier brevet est remis après signature d’un accord de confidentialité.',
   demandes: ['Une démonstration privée', 'Le dossier brevet (sous NDA)', 'Un premier échange'],
@@ -378,9 +378,9 @@ export const MENTIONS = {
   propriete:
     'L’ensemble des contenus de ce site (textes, visuels, animations, vidéos, marque et logo IZVAL) est la propriété d’IZVAL ou fait l’objet d’une autorisation d’utilisation. Toute reproduction, représentation ou adaptation, totale ou partielle, sans autorisation écrite préalable est interdite. Le procédé présenté fait l’objet d’une demande de brevet déposée à l’Institut national de la propriété industrielle (INPI).',
   donnees:
-    'Le formulaire de contact ne transmet aucune donnée à un serveur : il prépare un message dans la messagerie du visiteur, qui choisit de l’envoyer. Les informations reçues (nom, organisation, adresse e-mail, message) servent uniquement à répondre à la demande, ne sont ni cédées ni revendues, et sont conservées au plus trois ans après le dernier échange. Conformément au règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, chacun dispose d’un droit d’accès, de rectification, d’effacement, d’opposition et de limitation, à exercer à l’adresse de contact ci-dessus. Une réclamation peut être adressée à la CNIL (www.cnil.fr).',
+    'Les informations saisies dans le formulaire de contact sont transmises par le service FormSubmit (formsubmit.co), qui les relaie par e-mail à IZVAL ; à défaut, le formulaire prépare un message dans la messagerie du visiteur. Les informations reçues (nom, organisation, adresse e-mail, message) servent uniquement à répondre à la demande, ne sont ni cédées ni revendues, et sont conservées au plus trois ans après le dernier échange. Conformément au règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, chacun dispose d’un droit d’accès, de rectification, d’effacement, d’opposition et de limitation, à exercer à l’adresse de contact ci-dessus. Une réclamation peut être adressée à la CNIL (www.cnil.fr).',
   cookies:
-    'Ce site n’utilise aucun cookie ni aucun outil de mesure d’audience ou de publicité. Les polices de caractères et les vidéos sont hébergées avec le site : aucune donnée n’est transmise à un tiers lors de la visite.',
+    'Ce site n’utilise aucun cookie ni aucun outil de mesure d’audience ou de publicité. Les polices de caractères et les vidéos sont hébergées avec le site : aucune donnée n’est transmise à un tiers lors de la simple visite.',
   simulateur:
     'Les montants affichés par le simulateur sont calculés uniquement à partir des chiffres saisis par le visiteur et restent sur son écran. Ils sont indicatifs et ne constituent ni une offre ni un engagement de résultat.',
 }
@@ -420,4 +420,33 @@ export const COUT_MESURE = {
   ],
   avertissement:
     'Repères publics de prix d’un bilan carbone, sans barème officiel ; le prix le plus bas de chaque fourchette est retenu (pour un grand groupe, faute de barème, la borne haute des repères multi-sites). Le temps passé par vos équipes à collecter les données n’est pas compté, ce qui avantage le bilan classique.',
+}
+
+// Questions fréquentes (réponses d'adam du 08/12/2026). Reprises à l'identique dans index.html
+// (données structurées FAQPage) : modifier les deux ensemble.
+export const FAQ = {
+  eyebrow: 'Questions fréquentes',
+  titre: 'Ce que l’on nous demande le plus souvent.',
+  questions: [
+    {
+      q: 'Combien coûte IZVAL par rapport à un bilan carbone classique ?',
+      r: 'IZVAL est proposé dès 29 € HT par mois et par établissement, soit 348 € HT par an. Un bilan carbone classique coûte de 2 000 à 5 000 € sur une plateforme logicielle, et environ 10 000 € en cabinet pour une PME (6 000 € HT après l’aide du Diag Décarbon’Action de Bpifrance), pour une seule photo par an. L’abonnement IZVAL comprend le suivi en temps réel de votre empreinte, un rapport chaque mois et un rapport annuel.',
+    },
+    {
+      q: 'Quels logiciels et équipements IZVAL peut-il raccorder ?',
+      r: 'IZVAL se raccorde aux outils déjà en place : logiciels de caisse, compteurs d’énergie et d’eau, factures électroniques, balances connectées et télématique. La donnée remonte en temps réel, sans aucune ressaisie. Les données de compteurs communicants ne sont lues qu’avec l’accord de leur titulaire.',
+    },
+    {
+      q: 'Quelle méthode de calcul IZVAL utilise-t-il ?',
+      r: 'Les émissions sont calculées avec les facteurs d’émission de la Base Empreinte de l’ADEME, la base de données publique de référence en France. Chaque site est comparé à sa propre référence, scellée avant la première mesure, et la réduction est contrôlée par un vérificateur indépendant avant toute valorisation.',
+    },
+    {
+      q: 'Les données IZVAL sont-elles utilisables pour la CSRD, le BEGES et les questionnaires des donneurs d’ordre ?',
+      r: 'Oui. Traçables jusqu’à leur source et calculées avec la Base Empreinte de l’ADEME, les données IZVAL sont conçues pour alimenter le rapport de durabilité (CSRD), le bilan d’émissions de gaz à effet de serre réglementaire (BEGES) et les questionnaires des donneurs d’ordre. Le rapport CSRD reste vérifié par votre commissaire aux comptes ou un organisme tiers indépendant.',
+    },
+    {
+      q: 'Comment fonctionne la récompense des clients ?',
+      r: 'Quand un établissement prouve sa réduction, ses clients sont récompensés au moment du paiement par carte, sans application à installer. Ces récompenses sont financées par des partenaires, comme des grossistes et de grandes marques, qui soutiennent les réductions vérifiées. Les clients les utilisent dans tous les établissements du réseau IZVAL.',
+    },
+  ],
 }
