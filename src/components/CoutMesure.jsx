@@ -48,11 +48,15 @@ export default function CoutMesure() {
                 <div className="font-display text-lg font-semibold leading-snug text-white">{o.titre}</div>
                 <p className="mt-2 text-sm leading-relaxed text-brume">{o.detail}</p>
                 <p className="mt-3 flex gap-2 text-sm font-medium leading-snug text-or"><AlertTriangle size={16} className="mt-0.5 shrink-0" />{o.sanction}</p>
+                <p className="mt-3 flex gap-2 border-t border-white/10 pt-3 text-sm leading-snug text-platine"><Check size={16} className="mt-0.5 shrink-0 text-emeraude" /><span><span className="font-semibold text-emeraude">Avec IZVAL : </span>{o.izval}</span></p>
               </div>
             ))}
           </div>
-          <p className="mt-5 flex gap-2.5 text-sm leading-relaxed text-platine"><Check size={18} className="mt-0.5 shrink-0 text-emeraude" /><span><span className="font-semibold text-emeraude">Avec IZVAL, chaque mois et sans saisie, vous avez la donnée et les preuves que ces obligations exigent.</span> {type.obligationsIzval}</span></p>
-          <p className="mt-2 text-xs leading-relaxed text-slate-500">{COUT_MESURE.obligationsNote}</p>
+          <p className="mt-5 flex gap-2.5 text-sm leading-relaxed text-platine"><Check size={18} className="mt-0.5 shrink-0 text-emeraude" /><span><span className="font-semibold text-emeraude">Avec IZVAL, chaque mois et sans saisie, vous avez les documents et les données que ces obligations exigent.</span></span></p>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs leading-relaxed text-slate-500 sm:max-w-2xl">{COUT_MESURE.obligationsNote}</p>
+            <a href="#contact" className="btn-ghost shrink-0 !py-2.5 text-xs">Faire le point sur mes obligations en démo <ArrowDown size={14} className="-rotate-90" /></a>
+          </div>
         </motion.section>
       </AnimatePresence>
 
