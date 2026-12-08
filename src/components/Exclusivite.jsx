@@ -35,7 +35,7 @@ function Visuel({ actif }) {
             <span className="font-display text-lg font-semibold">{EXCLUSIVITE.etapes[actif].titre}</span>
           </motion.div>
         </AnimatePresence>
-        <span className="font-display text-sm text-brume">{actif + 1} / 4</span>
+        <span className="shrink-0 whitespace-nowrap font-display text-sm text-brume">{actif + 1} / 4</span>
       </div>
       <div className="mt-8 flex h-56 items-end gap-1.5 sm:gap-2">
         {ref.map((h, i) => {

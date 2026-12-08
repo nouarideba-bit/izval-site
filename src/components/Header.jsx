@@ -25,7 +25,7 @@ export default function Header() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
-      <div className={`container-iz flex h-16 items-center justify-between rounded-2xl transition-all duration-500 ${defile || ouvert ? 'glass shadow-2xl shadow-black/40' : 'border border-transparent'}`}>
+      <div className={`container-iz flex h-16 items-center justify-between rounded-2xl transition-all duration-500 ${defile || ouvert ? 'border border-white/10 bg-nuit/90 backdrop-blur-lg shadow-2xl shadow-black/40' : 'border border-transparent'}`}>
         <a href="#accueil" className="flex items-center" aria-label="IZVAL, retour en haut de page">
           <Logo className="h-8 sm:h-9" />
         </a>

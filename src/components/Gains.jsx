@@ -78,8 +78,8 @@ function Annee({ mensuelSans, gainMensuel, mois }) {
       {mois > 1 && <path d={zone} fill="url(#zoneOr)" />}
       <path d={ligneAvec} fill="none" stroke="#00E676" strokeWidth="3" strokeLinejoin="round" style={{ filter: 'drop-shadow(0 0 6px rgba(0,230,118,.6))' }} />
       {pts.map((v, i) => <circle key={i} cx={x(i)} cy={y(v)} r={i === visibles - 1 ? 6 : 3.5} fill="#00E676" stroke="#090C0E" strokeWidth="2" />)}
-      {RAMPE.map((_, i) => <text key={i} x={x(i)} y={Hh + 14} textAnchor="middle" fontSize="12" fill={i < visibles ? '#E2E8F0' : '#475569'} fontFamily="Inter">M{i + 1}</text>)}
-      <text x={W - px} y={y(mensuelSans) - 8} textAnchor="end" fontSize="11" fill="#94A3B8" fontFamily="Inter">Sans IZVAL</text>
+      {RAMPE.map((_, i) => <text key={i} x={x(i)} y={Hh + 14} textAnchor="middle" fontSize="12" fill={i < visibles ? '#E2E8F0' : '#475569'} fontFamily="Manrope">M{i + 1}</text>)}
+      <text x={W - px} y={y(mensuelSans) - 8} textAnchor="end" fontSize="11" fill="#94A3B8" fontFamily="Manrope">Sans IZVAL</text>
     </svg>
   )
 }

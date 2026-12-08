@@ -31,7 +31,7 @@ function Pastille({ x, y, w, texte, sortie }) {
         stroke={sortie ? 'rgba(0,230,118,.55)' : 'rgba(255,255,255,.14)'} />
       {sortie && <circle cx={x - w / 2 + 20} cy={y} r={4.5} fill="#00E676" />}
       <text x={sortie ? x + 8 : x} y={y + 5} textAnchor="middle" fontSize="17" fontWeight="500"
-        fill={sortie ? '#E8FFF2' : '#CBD5E1'} fontFamily="Inter, sans-serif">{texte}</text>
+        fill={sortie ? '#E8FFF2' : '#CBD5E1'} fontFamily="Manrope, sans-serif">{texte}</text>
     </g>
   )
 }
@@ -97,15 +97,15 @@ function Schema({ L, vertical }) {
         animate={{ scale: [1, 1.04, 1] }} transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
         style={{ originX: `${cx}px`, originY: `${cy}px` }}
       />
-      <text x={cx} y={cy - 8} textAnchor="middle" fontSize="13" fontWeight="600" letterSpacing="2" fill="#FBBF24" fontFamily="'Space Grotesk', sans-serif">NOYAU</text>
-      <text x={cx} y={cy + 8} textAnchor="middle" fontSize="10" fontWeight="600" letterSpacing="1.5" fill="#E2E8F0" fontFamily="'Space Grotesk', sans-serif">BREVET</text>
-      <text x={cx} y={cy + 21} textAnchor="middle" fontSize="10" fontWeight="600" letterSpacing="1.5" fill="#E2E8F0" fontFamily="'Space Grotesk', sans-serif">EN COURS</text>
+      <text x={cx} y={cy - 8} textAnchor="middle" fontSize="13" fontWeight="600" letterSpacing="2" fill="#FBBF24" fontFamily="Fraunces, Georgia, serif">NOYAU</text>
+      <text x={cx} y={cy + 8} textAnchor="middle" fontSize="10" fontWeight="600" letterSpacing="1.5" fill="#E2E8F0" fontFamily="Fraunces, Georgia, serif">BREVET</text>
+      <text x={cx} y={cy + 21} textAnchor="middle" fontSize="10" fontWeight="600" letterSpacing="1.5" fill="#E2E8F0" fontFamily="Fraunces, Georgia, serif">EN COURS</text>
 
       {L.ins.map(([x, y], i) => <Pastille key={i} x={x} y={y} w={L.inW} texte={HERO.entrees[i]} />)}
       {L.outs.map(([x, y], i) => <Pastille key={i} x={x} y={y} w={L.outW} texte={HERO.sorties[i]} sortie />)}
 
-      <text x={vertical ? 200 : 90} y={vertical ? 22 : 30} textAnchor="middle" fontSize="11" letterSpacing="2.5" fill="#64748B" fontFamily="Inter, sans-serif">FLUX BRUTS</text>
-      <text x={vertical ? 200 : 775} y={vertical ? 512 : 100} textAnchor="middle" fontSize="11" letterSpacing="2.5" fill="#00E676" fontFamily="Inter, sans-serif">DONNÉE CARBONE PROPRE</text>
+      <text x={vertical ? 200 : 90} y={vertical ? 22 : 30} textAnchor="middle" fontSize="11" letterSpacing="2.5" fill="#64748B" fontFamily="Manrope, sans-serif">FLUX BRUTS</text>
+      <text x={vertical ? 200 : 775} y={vertical ? 512 : 100} textAnchor="middle" fontSize="11" letterSpacing="2.5" fill="#00E676" fontFamily="Manrope, sans-serif">DONNÉE CARBONE PROPRE</text>
     </svg>
   )
 }

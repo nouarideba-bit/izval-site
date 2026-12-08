@@ -1,12 +1,14 @@
+/* Polices : Fraunces (titres et grands chiffres), un serif moderne aux formes organiques qui dit la preuve
+   et la confiance ; Manrope (texte, interface, chiffres du simulateur), lisible et précis. Licence SIL OFL. */
 @font-face {
-  font-family: 'Space Grotesk';
-  src: url('./assets/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');
-  font-weight: 300 700; font-style: normal; font-display: swap;
+  font-family: 'Fraunces';
+  src: url('./assets/fonts/fraunces-latin-standard-normal.woff2') format('woff2');
+  font-weight: 100 900; font-style: normal; font-display: swap;
 }
 @font-face {
-  font-family: 'Inter';
-  src: url('./assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 900; font-style: normal; font-display: swap;
+  font-family: 'Manrope';
+  src: url('./assets/fonts/manrope-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800; font-style: normal; font-display: swap;
 }
 
 @tailwind base;
@@ -15,7 +17,8 @@
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
-  body { @apply bg-nuit text-white font-sans antialiased; text-rendering: optimizeLegibility; }
+  body { @apply bg-nuit text-white font-sans antialiased; text-rendering: optimizeLegibility; font-variant-numeric: lining-nums; }
+  .font-display { font-variant-numeric: lining-nums; letter-spacing: -0.01em; }
   ::selection { background: rgba(0,230,118,.28); color: #fff; }
   :focus-visible { outline: 2px solid #00E676; outline-offset: 3px; border-radius: 6px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
