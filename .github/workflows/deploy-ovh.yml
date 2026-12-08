@@ -1,11 +1,13 @@
-# Met en ligne le site sur l'hébergement OVH d'izval.com à chaque mise à jour de la branche main.
-# Le mot de passe n'est jamais écrit ici : il est lu dans le secret GitHub OVH_SFTP_PASSWORD
+# Met en ligne le site sur l'hébergement OVH Perso d'izval.com (huxhxdl.cluster131,
+# dossier « izval », celui vers lequel pointe izval.com) à chaque mise à jour de la branche main.
+# Le mot de passe FTP n'est jamais écrit ici : il est lu dans le secret GitHub OVH_PERSO_FTP_PASSWORD
 # (Settings > Secrets and variables > Actions).
 name: Mise en ligne OVH
 
-# Désactivé le 07/12/2026 : le site est publié sur GitHub Pages (deploy-pages.yml).
-# Pour réactiver OVH, remettre le bloc « push: branches: [main] » ci-dessous.
+# Réactivé le 08/12/2026, vers le bon hébergement (avant : hébergement gratuit cluster129, non relié au domaine).
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -16,14 +18,14 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      SFTP_HOST: ftp.cluster129.hosting.ovh.net
-      SFTP_USER: izvalcw
-      SFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
+      SFTP_HOST: ftp.cluster131.hosting.ovh.net
+      SFTP_USER: huxhxdl
+      SFTP_PASSWORD: ${{ secrets.OVH_PERSO_FTP_PASSWORD }}
     steps:
       - name: Vérifier que le mot de passe est configuré
         run: |
           if [ -z "$SFTP_PASSWORD" ]; then
-            echo "::error::Le secret OVH_SFTP_PASSWORD n'est pas configuré dans GitHub."
+            echo "::error::Le secret OVH_PERSO_FTP_PASSWORD n'est pas configuré dans GitHub."
             exit 1
           fi
 
@@ -39,9 +41,9 @@ jobs:
           npm ci
           npm run build
 
-      - name: Envoyer dist/ dans www sur OVH (SFTP, sinon FTP)
+      - name: Envoyer dist/ dans izval sur OVH (SFTP, sinon FTP)
         env:
-          LFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
+          LFTP_PASSWORD: ${{ secrets.OVH_PERSO_FTP_PASSWORD }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           # Le mot de passe passe par LFTP_PASSWORD (--env-password) : une virgule ou un
@@ -51,7 +53,7 @@ jobs:
               set sftp:auto-confirm yes;
               set net:max-retries 2;
               set net:timeout 30;
-              mirror --reverse --delete --verbose --exclude-glob .ovhconfig --exclude-glob .htaccess dist/ www/;
+              mirror --reverse --delete --verbose --exclude-glob .ovhconfig --exclude-glob .htaccess dist/ izval/;
               bye
             "
           }
