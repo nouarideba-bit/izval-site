@@ -7,10 +7,10 @@
 export const CONTACT_EMAIL = 'contact@izval.fr'
 
 export const NAV = [
-  { id: 'exclusivite', label: "L'Exclusivité" },
-  { id: 'manifeste', label: "L'Ère Décarbonée" },
-  { id: 'secteurs', label: 'Tous les Secteurs' },
-  { id: 'profils', label: 'Votre Profil' },
+  { id: 'exclusivite', label: 'Le procédé' },
+  { id: 'simulateur', label: 'Tarifs et économies' },
+  { id: 'secteurs', label: 'Secteurs' },
+  { id: 'faq', label: 'Questions fréquentes' },
 ]
 
 export const HERO = {
@@ -23,7 +23,7 @@ export const HERO = {
   preuves: [
     { titre: 'Procédé breveté', texte: "Demande de brevet déposée à l'INPI en octobre 2026" },
     { titre: 'Zéro saisie', texte: 'La donnée arrive seule, depuis les outils déjà en place' },
-    { titre: 'Preuve mensuelle', texte: 'Chaque mois, pas une fois par an' },
+    { titre: 'Méthode ADEME', texte: 'Calcul avec la Base Empreinte de l’ADEME, preuve chaque mois' },
   ],
 }
 
@@ -43,7 +43,7 @@ export const EXCLUSIVITE = {
       n: '02',
       titre: 'Comparée à sa propre référence',
       texte:
-        'Chaque site est comparé à sa propre histoire, scellée avant la première mesure, et non à une moyenne nationale. Seul l’écart réel compte.',
+        'Les émissions sont calculées avec les facteurs de la Base Empreinte de l’ADEME, puis chaque site est comparé à sa propre histoire, scellée avant la première mesure, et non à une moyenne nationale. Seul l’écart réel compte.',
     },
     {
       n: '03',
@@ -334,7 +334,7 @@ export const SIMU = {
 }
 
 export const CONTACT = {
-  eyebrow: "Accéder à l'innovation",
+  eyebrow: 'Démonstration',
   titre: 'Voyez IZVAL sur vos propres sites.',
   texte:
     'Dites-nous qui vous êtes : nous vous répondons avec la démonstration adaptée à votre profil. Le dossier brevet est remis après signature d’un accord de confidentialité.',

@@ -14,7 +14,7 @@ export function htmlStatique() {
     `<p><a href="#simulateur">Calculer mes économies</a> · <a href="#contact">Demander ma démo gratuite</a></p></header><main>`,
     `<section id="exclusivite"><h2>${e(C.EXCLUSIVITE.titre)}</h2><p>${e(C.EXCLUSIVITE.texte)}</p>`,
     ...C.EXCLUSIVITE.etapes.map((s) => `<h3>${e(s.titre)}</h3><p>${e(s.texte)}</p>`),
-    `</section><section id="manifeste"><h2>${e(C.MANIFESTE.titre)}</h2><p>${e(C.MANIFESTE.intro)}</p>`,
+    `</section><p><a href="restauration/">IZVAL pour les restaurants, cafés et hôtels</a></p><section id="manifeste"><h2>${e(C.MANIFESTE.titre)}</h2><p>${e(C.MANIFESTE.intro)}</p>`,
     ...C.MANIFESTE.temps.map((t) => `<h3>${e(t.label)} : ${e(t.titre)}</h3><p>${e(t.texte)}</p>`),
     `<p>${e(C.MANIFESTE.conclusion)}</p></section><section id="secteurs"><h2>Tous les secteurs</h2>`,
     ...C.SECTEURS.map((s) => `<h3>${e(s.nom)}</h3><p>${e(s.accroche)} ${e(s.probleme)}</p>${ul(s.capte)}<p>${e(s.gain)}</p>`),

@@ -13,6 +13,7 @@ export default function Footer() {
           {NAV.map((n) => <a key={n.id} href={`#${n.id}`} className="text-brume hover:text-white">{n.label}</a>)}
           <a href="#gains" className="text-brume hover:text-white">Vos gains</a>
           <a href="#simulateur" className="text-brume hover:text-white">Simulateur</a>
+          <a href="restauration/" className="text-brume hover:text-white">IZVAL pour les restaurants</a>
           <a href="#contact" className="text-brume hover:text-white">Contact</a>
           <a href={`mailto:${CONTACT_EMAIL}`} className="text-brume hover:text-white">{CONTACT_EMAIL}</a>
         </nav>

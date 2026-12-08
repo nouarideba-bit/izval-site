@@ -1,3 +1,4 @@
+import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { htmlStatique, donneesStructurees, STYLE } from './prerendu.js'
@@ -7,7 +8,7 @@ import { htmlStatique, donneesStructurees, STYLE } from './prerendu.js'
 const prerendu = () => ({
   name: 'izval-prerendu',
   transformIndexHtml: (html) =>
-    html
+    !html.includes('<!--prerendu-->') ? html : html
       .replace('<!--prerendu-->', htmlStatique())
       .replace('</head>', `    ${donneesStructurees()}\n    ${STYLE}\n  </head>`),
 })
@@ -16,5 +17,9 @@ const prerendu = () => ({
 export default defineConfig({
   plugins: [react(), prerendu()],
   base: './',
-  build: { outDir: 'dist', assetsInlineLimit: 0, chunkSizeWarningLimit: 900 },
+  build: {
+    outDir: 'dist', assetsInlineLimit: 0, chunkSizeWarningLimit: 900,
+    // Deux pages : l'accueil et la page dédiée aux restaurants (HTML statique).
+    rollupOptions: { input: { main: resolve(__dirname, 'index.html'), restauration: resolve(__dirname, 'restauration/index.html') } },
+  },
 })

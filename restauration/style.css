@@ -1,0 +1,47 @@
+@font-face { font-family: 'Space Grotesk'; src: url('../src/assets/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('../src/assets/fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+:root { --nuit:#090C0E; --nuit2:#0E1316; --brume:#94A3B8; --platine:#E2E8F0; --em:#00E676; --or:#FBBF24; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background: radial-gradient(1200px 600px at 80% -10%, rgba(0,230,118,.10), transparent 60%), var(--nuit); color: var(--platine); font: 17px/1.65 Inter, system-ui, sans-serif; }
+a { color: var(--em); }
+.c { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+header.top { position: sticky; top: 0; z-index: 10; background: rgba(9,12,14,.82); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.08); }
+header.top .c { display:flex; align-items:center; justify-content:space-between; height:68px; }
+header.top img { height: 32px; width:auto; display:block; }
+.btn { display:inline-flex; align-items:center; gap:8px; padding:14px 22px; border-radius:14px; font-weight:600; text-decoration:none; font-size:15px; }
+.btn-or { background: linear-gradient(90deg,#FBBF24,#F5E6B8); color:#090C0E; box-shadow: 0 8px 30px rgba(251,191,36,.25); }
+.btn-ghost { border:1px solid rgba(255,255,255,.18); color:#fff; }
+.petit { padding:10px 16px; font-size:14px; }
+h1,h2,h3 { font-family: 'Space Grotesk', Inter, sans-serif; color:#fff; line-height:1.12; letter-spacing:-.01em; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); margin: 18px 0 18px; }
+h1 em { font-style: normal; color: var(--em); }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); margin: 0 0 16px; }
+h3 { font-size: 1.15rem; margin: 0 0 6px; }
+.badge { display:inline-block; border:1px solid rgba(251,191,36,.4); background: rgba(251,191,36,.1); color: var(--or); border-radius:999px; padding:7px 14px; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
+.hero { padding: 70px 0 40px; display:grid; gap:40px; align-items:center; }
+@media (min-width: 900px) { .hero { grid-template-columns: 1.05fr .95fr; } }
+.hero p.lead { color: var(--brume); font-size: 1.1rem; max-width: 560px; }
+.hero img { width:100%; border-radius:24px; border:1px solid rgba(255,255,255,.1); display:block; }
+.actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+section.bloc { padding: 64px 0; border-top: 1px solid rgba(255,255,255,.06); }
+.eyebrow { color: var(--em); font-size:12px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin-bottom:10px; display:block; }
+.texte { color: var(--brume); max-width: 760px; }
+.grille { display:grid; gap:14px; margin-top:26px; }
+@media (min-width: 760px) { .grille.g2 { grid-template-columns: 1fr 1fr; } .grille.g3 { grid-template-columns: repeat(3,1fr); } }
+.carte { background: rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.09); border-radius:20px; padding:22px; }
+.carte p { margin:0; color: var(--brume); font-size: .97rem; }
+.num { color: var(--or); font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; letter-spacing:.1em; }
+.prix { display:grid; gap:14px; margin-top:26px; }
+@media (min-width: 760px) { .prix { grid-template-columns: 1fr 1fr; } }
+.prix .carte strong { display:block; font-family:'Space Grotesk',sans-serif; font-size:2rem; color:#fff; margin:6px 0; }
+.prix .izval { border-color: rgba(0,230,118,.45); background: rgba(0,230,118,.06); }
+.note { font-size: 13px; color: #64748B; margin-top: 14px; }
+details { background: rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.09); border-radius:18px; padding:18px 22px; margin-top:12px; }
+details summary { cursor:pointer; list-style:none; }
+details summary h3 { display:inline; }
+details p { color: var(--brume); margin: 12px 0 0; }
+.fin { text-align:center; padding: 80px 0; }
+.fin .actions { justify-content:center; }
+footer { border-top:1px solid rgba(255,255,255,.08); padding: 28px 0 40px; font-size: 13px; color:#64748B; }
+footer a { color: var(--brume); }

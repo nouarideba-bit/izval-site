@@ -66,7 +66,10 @@ export default function Secteurs() {
                   <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-or" />
                   <p className="text-sm text-platine"><span className="font-semibold text-or">Ce que ça change&nbsp;: </span>{s.gain}</p>
                 </div>
-                <a href="#contact" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-emeraude hover:underline">Voir une démonstration pour ce secteur <ArrowRight size={15} /></a>
+                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                  {s.id === 'restauration' && <a href="restauration/" className="inline-flex items-center gap-2 text-sm font-semibold text-or hover:underline">Tout savoir pour les restaurants <ArrowRight size={15} /></a>}
+                  <a href="#contact" className="inline-flex items-center gap-2 text-sm font-semibold text-emeraude hover:underline">Voir une démonstration pour ce secteur <ArrowRight size={15} /></a>
+                </div>
               </div>
             </motion.div>
           </AnimatePresence>

@@ -26,12 +26,12 @@ export default function App() {
       <main>
         <Hero />
         <Exclusivite />
-        <Manifeste />
-        <Secteurs />
         <Gains />
         <Terrain />
         <Profils onChoisir={setProfil} />
         <Comparatif />
+        <Secteurs />
+        <Manifeste />
         <Securite />
         <Faq />
         <Contact profil={profil} setProfil={setProfil} />
