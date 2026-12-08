@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, animate, motion, useInView } from 'framer-motion'
-import { Clock, FileCheck2, Gem, PiggyBank, Play, RotateCcw, ShieldCheck, Users } from 'lucide-react'
+import { ArrowRight, Clock, FileCheck2, Gem, PiggyBank, Play, RotateCcw, ShieldCheck, Users } from 'lucide-react'
 import { GAINS } from '../data/contenu'
 import { EnTete, Reveal, ease, euros, nombre } from './ui'
 import CoutMesure from './CoutMesure'
+import { DemoPreuve, ModeleReporting } from './Demos'
 import { PRIX_IZVAL_MOIS, PRIX_PUBLIC } from '../data/contenu'
 
 const ICONES = { PiggyBank, Clock, FileCheck2, Users, ShieldCheck, Gem }
@@ -85,6 +86,8 @@ function Annee({ mensuelSans, gainMensuel, mois }) {
 }
 
 export default function Gains() {
+  const [demo, setDemo] = useState(null)
+  const fermerDemo = useCallback(() => setDemo(null), [])
   const [energie, setEnergie] = useState(60000)
   const [achats, setAchats] = useState(400000)
   const [dechets, setDechets] = useState(12000)
@@ -129,15 +132,28 @@ export default function Gains() {
             const I = ICONES[c.icone]
             return (
               <Reveal key={c.titre} delay={(i % 3) * 0.08}>
-                <div className="glass group h-full rounded-2xl p-6 transition hover:-translate-y-1 hover:border-or/40">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-or/10 text-or transition group-hover:bg-or group-hover:text-nuit"><I size={20} /></span>
-                  <h3 className="mt-5 font-display text-lg font-semibold">{c.titre}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-brume">{c.texte}</p>
-                </div>
+                {c.demo ? (
+                  <button type="button" onClick={() => setDemo(c.demo)} aria-haspopup="dialog"
+                    className="glass group flex h-full w-full flex-col rounded-2xl p-6 text-left transition hover:-translate-y-1 hover:border-emeraude/50">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-or/10 text-or transition group-hover:bg-or group-hover:text-nuit"><I size={20} /></span>
+                    <h3 className="mt-5 font-display text-lg font-semibold">{c.titre}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-brume">{c.texte}</p>
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-emeraude">{c.lien} <ArrowRight size={15} className="transition group-hover:translate-x-1" /></span>
+                  </button>
+                ) : (
+                  <div className="glass group h-full rounded-2xl p-6 transition hover:-translate-y-1 hover:border-or/40">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-or/10 text-or transition group-hover:bg-or group-hover:text-nuit"><I size={20} /></span>
+                    <h3 className="mt-5 font-display text-lg font-semibold">{c.titre}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-brume">{c.texte}</p>
+                  </div>
+                )}
               </Reveal>
             )
           })}
         </div>
+
+        <ModeleReporting ouvert={demo === 'reporting'} onFermer={fermerDemo} />
+        <DemoPreuve ouvert={demo === 'preuve'} onFermer={fermerDemo} />
 
         <CoutMesure />
 

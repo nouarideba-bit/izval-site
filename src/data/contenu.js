@@ -351,9 +351,9 @@ export const GAINS = {
   cartes: [
     { icone: 'PiggyBank', titre: 'Des économies sur les factures', texte: 'Chaque kilowattheure, chaque kilo de matière ou de déchet évité est un euro qui reste dans l’entreprise. La mesure par site montre exactement où agir.' },
     { icone: 'Clock', titre: 'Du temps rendu aux équipes', texte: 'Fini les campagnes de collecte, les tableurs et les relances : la donnée arrive seule, depuis les outils déjà en place.' },
-    { icone: 'FileCheck2', titre: 'Un reporting prêt à l’emploi', texte: 'Une donnée traçable jusqu’à sa source, conçue pour la CSRD, les bilans carbone et les questionnaires des donneurs d’ordre.' },
+    { icone: 'FileCheck2', demo: 'reporting', lien: 'Voir un modèle de rapport', titre: 'Un reporting prêt à l’emploi', texte: 'Une donnée traçable jusqu’à sa source, conçue pour la CSRD, les bilans carbone et les questionnaires des donneurs d’ordre.' },
     { icone: 'Users', titre: 'Des clients fidélisés', texte: 'Les clients sont récompensés quand l’entreprise réduit son empreinte. Ils reviennent, et recommandent les établissements du réseau IZVAL.' },
-    { icone: 'ShieldCheck', titre: 'Une preuve qui ouvre des portes', texte: 'Une réduction mesurée et traçable, à présenter à une banque, un assureur ou dans un appel d’offres, avec votre accord.' },
+    { icone: 'ShieldCheck', demo: 'preuve', lien: 'Voir comment la preuve est construite', titre: 'Une preuve qui ouvre des portes', texte: 'Une réduction mesurée et traçable, à présenter à une banque, un assureur ou dans un appel d’offres, avec votre accord.' },
     { icone: 'Gem', titre: 'Une réduction qui prend de la valeur', texte: 'La réduction prouvée peut être soutenue par des financeurs partenaires : l’effort de l’entreprise devient un actif, plus seulement un coût.' },
   ],
   calcul: {
@@ -557,4 +557,58 @@ export const FAQ = {
       r: 'Quand un établissement prouve sa réduction, ses clients sont récompensés au moment du paiement par carte, sans application à installer. Ces récompenses sont financées par des partenaires, comme des grossistes et de grandes marques, qui soutiennent les réductions prouvées. Les clients les utilisent dans tous les établissements du réseau IZVAL.',
     },
   ],
+}
+
+// Démonstrations ouvertes depuis les cartes « Un reporting prêt à l'emploi » et « Une preuve qui ouvre des portes ».
+// Chiffres d'illustration : ne jamais les présenter comme des résultats réels.
+export const DEMOS = {
+  reporting: {
+    avertissement: 'Exemple fictif : établissement et chiffres d’illustration, pour montrer la forme du rapport. Vos chiffres réels sont mesurés sur vos propres sites.',
+    site: 'Restaurant exemple, Paris 11e (1 site)',
+    periode: 'Novembre 2026',
+    scelle: '01/09/2026',
+    numero: 'EX-2026-11-001',
+    incertitude: 0.08,
+    postes: [
+      { poste: 'Énergie', source: 'Compteurs électricité et gaz, factures d’énergie', releves: 'Relevés horodatés, lus avec l’accord du titulaire', scope: 'Scopes 1 et 2', ref: 1.30, mois: 1.12 },
+      { poste: 'Achats de matières', source: 'Factures électroniques des fournisseurs', releves: 'Chaque ligne de facture rattachée à son facteur', scope: 'Scope 3', ref: 2.52, mois: 2.31 },
+      { poste: 'Déchets', source: 'Balance connectée des biodéchets, factures de collecte', releves: 'Pesées horodatées après chaque service', scope: 'Scope 3', ref: 0.38, mois: 0.35 },
+    ],
+    referentiels: [
+      { nom: 'BEGES réglementaire', texte: 'Émissions classées par catégorie de la méthode réglementaire, export prêt à déposer sur la plateforme Bilans GES de l’ADEME.' },
+      { nom: 'CSRD (ESRS E1)', texte: 'Émissions brutes des scopes 1, 2 et 3, traçables jusqu’à leur source, pour le rapport de durabilité et son auditeur.' },
+      { nom: 'PME : standard volontaire VSME', texte: 'Énergie et émissions de gaz à effet de serre, au format attendu par les banques et les donneurs d’ordre.' },
+      { nom: 'Décret tertiaire et tri des déchets', texte: 'Consommations prêtes pour la déclaration OPERAT, registre des déchets tenu à jour.' },
+    ],
+    pieces: [
+      'Export BEGES au format de la plateforme Bilans GES de l’ADEME',
+      'Consommations par site pour la déclaration OPERAT',
+      'Registre des déchets : pesées, factures de collecte, attestations',
+      'Journal des sources : chaque chiffre relié à son relevé et à son facteur',
+    ],
+  },
+  preuve: {
+    titre: 'Une réduction qui se vérifie, du premier relevé au dernier chiffre.',
+    texte: 'Une banque, un assureur ou un acheteur ne demande pas une estimation : il demande de pouvoir vérifier. Chaque chiffre IZVAL peut être remonté jusqu’à la donnée qui l’a produit.',
+    etapes: [
+      { titre: 'Lue à la source', texte: 'La donnée vient directement des compteurs, des caisses, des factures électroniques et des balances, avec l’accord de leur titulaire. Personne ne la ressaisit, personne ne l’arrondit.', trace: 'chaque relevé brut, sa date et son origine.' },
+      { titre: 'Comparée à une référence scellée', texte: 'Avant la première mesure, la référence de chaque site est calculée sur son propre historique, puis horodatée : elle ne peut plus être retouchée après coup.', trace: 'la référence, sa période de calcul et sa date de scellement.' },
+      { titre: 'Calculée selon une méthode publique', texte: 'Les émissions sont calculées avec les facteurs de la Base Empreinte de l’ADEME, la base publique de référence en France : n’importe qui peut refaire le calcul.', trace: 'le facteur utilisé pour chaque ligne et sa référence dans la base.' },
+      { titre: 'Incertitudes décomptées', texte: 'La marge d’incertitude de la mesure est retirée avant de compter la réduction : seule la réduction certaine est retenue.', trace: 'la marge retenue et la réduction avant et après décompte.' },
+      { titre: 'Partagée avec votre accord', texte: 'Le dossier de preuve n’est transmis qu’aux interlocuteurs que vous choisissez, et seulement pour les sites et la période que vous choisissez.', trace: 'la liste de ce qui a été partagé, avec qui et quand.' },
+    ],
+    chaine: [
+      { libelle: 'Chiffre présenté', valeur: '0,34 t CO₂e de réduction prouvée en novembre 2026' },
+      { libelle: 'Dont énergie', valeur: '− 0,18 t CO₂e par rapport à la référence du site' },
+      { libelle: 'Données utilisées', valeur: 'Relevés horodatés des compteurs électricité et gaz du mois' },
+      { libelle: 'Facteur d’émission', valeur: 'Base Empreinte de l’ADEME, ligne citée dans le rapport' },
+      { libelle: 'Point de comparaison', valeur: 'Référence du site scellée le 01/09/2026' },
+    ],
+    destinataires: [
+      { qui: 'Votre banque', texte: 'Une réduction datée et vérifiable, à joindre à une demande de financement ou de prêt.' },
+      { qui: 'Votre assureur', texte: 'Un suivi mensuel de vos consommations et de vos déchets, site par site.' },
+      { qui: 'Un acheteur, un appel d’offres', texte: 'Une réponse chiffrée et sourcée aux questions environnementales, au lieu d’une déclaration.' },
+    ],
+    note: 'Le détail du procédé breveté reste confidentiel jusqu’à la publication de la demande de brevet. Exemple fictif, chiffres d’illustration.',
+  },
 }
