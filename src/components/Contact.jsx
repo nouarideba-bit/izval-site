@@ -54,7 +54,7 @@ export default function Contact({ profil, setProfil }) {
           <EnTete eyebrow={CONTACT.eyebrow} titre={CONTACT.titre} texte={CONTACT.texte} or />
           <div className="mt-8 flex items-start gap-3 rounded-2xl border border-or/30 bg-or/[0.06] p-4 text-sm text-platine">
             <FileLock2 size={18} className="mt-0.5 shrink-0 text-or" />
-            Procédé breveté&nbsp;: demande déposée à l’INPI en octobre 2026. Le détail est présenté sous accord de confidentialité.
+            Brevet en cours&nbsp;: demande déposée à l’INPI en octobre 2026. Le détail est présenté sous accord de confidentialité.
           </div>
         </div>
         <form onSubmit={envoyer} noValidate className="glass rounded-3xl p-6 sm:p-8">

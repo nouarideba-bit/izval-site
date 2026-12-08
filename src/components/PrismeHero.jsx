@@ -24,7 +24,7 @@ function Etiquette({ children, sortie, i }) {
 function Scene3DCadre() {
   return (
     <div className="relative">
-      <Scene3D nom="prisme" label="Animation 3D : une fumée chaotique entre dans un prisme de verre aux arêtes dorées, le Noyau Breveté, et ressort en flux de données émeraude structurés."
+      <Scene3D nom="prisme" label="Animation 3D : une fumée chaotique entre dans un prisme de verre aux arêtes dorées, le noyau du procédé (brevet en cours), et ressort en flux de données émeraude structurés."
         className="aspect-[4/5] w-full sm:aspect-[5/4] [mask-image:radial-gradient(closest-side,#000_70%,transparent_100%)]"
         secours={<NoyauSchema />} />
       <div className="pointer-events-none absolute inset-0 hidden sm:block">
@@ -36,7 +36,7 @@ function Scene3DCadre() {
           <span className="mb-1 text-[10px] font-semibold uppercase tracking-[0.25em] text-emeraude">Donnée carbone propre</span>
           {HERO.sorties.map((e, i) => <Etiquette key={e} i={i} sortie>{e}</Etiquette>)}
         </div>
-        <div className="absolute bottom-[8%] left-1/2 -translate-x-1/2 text-[11px] font-semibold uppercase tracking-[0.3em] text-or">Noyau breveté</div>
+        <div className="absolute bottom-[8%] left-1/2 -translate-x-1/2 text-[11px] font-semibold uppercase tracking-[0.3em] text-or">Noyau · brevet en cours</div>
       </div>
       <div className="pointer-events-none absolute inset-x-0 top-2 flex flex-wrap justify-center gap-1.5 sm:hidden">
         {HERO.entrees.map((e, i) => <Etiquette key={e} i={i}>{e}</Etiquette>)}

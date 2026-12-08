@@ -84,7 +84,7 @@ export default function Exclusivite() {
   }, [grand])
   const surEtape = useCallback((i) => { if (grand) setActif(i) }, [grand])
   return (
-    <section id="exclusivite" className="relative py-24 sm:py-32">
+    <section id="exclusivite" className="clair relative py-24 sm:py-32">
       <div className="container-iz">
         <EnTete eyebrow={EXCLUSIVITE.eyebrow} titre={EXCLUSIVITE.titre} texte={EXCLUSIVITE.texte} or />
         <div className="mt-10 grid gap-10 lg:mt-4 lg:grid-cols-2 lg:gap-16">

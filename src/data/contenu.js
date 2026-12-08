@@ -1,5 +1,6 @@
 // Tout le texte du site, en un seul endroit, pour le relire et le corriger facilement.
-// Règles de contenu public : « procédé breveté » (demande déposée, non délivrée),
+// Règles de contenu public : jamais « breveté » seul (la demande est déposée, le brevet n'est pas délivré) :
+// écrire « demande de brevet déposée » ou « brevet en cours »,
 // pas de « vérifiée par un tiers » tant qu'aucun vérificateur indépendant n'est engagé (l'ADEME publie
 // la Base Empreinte, elle ne vérifie pas les réductions des entreprises), jamais « certifiée », aucun chiffre de marché inventé,
 // aucun détail de l'algorithme ni des revendications.
@@ -15,14 +16,14 @@ export const NAV = [
 ]
 
 export const HERO = {
-  badge: 'Brevet déposé • Dès 29 € HT par mois',
+  badge: 'Demande de brevet déposée • Dès 29 € HT par mois',
   titre: ['Prouvez votre réduction carbone', 'chaque mois. Sans rien saisir.', 'Dès 29 € par mois.'],
   sousTitre:
     'IZVAL se branche sur votre caisse, vos factures et vos compteurs, mesure votre empreinte réelle et récompense vos clients quand elle baisse.',
   entrees: ['Industrie', 'Transport', 'Numérique', 'Bâtiment'],
   sorties: ['Mesurée à la source', 'Comparée à sa référence', 'Calculée selon l’ADEME'],
   preuves: [
-    { titre: 'Procédé breveté', texte: "Demande de brevet déposée à l'INPI en octobre 2026" },
+    { titre: 'Brevet en cours', texte: "Demande de brevet déposée à l'INPI en octobre 2026" },
     { titre: 'Zéro saisie', texte: 'La donnée arrive seule, depuis les outils déjà en place' },
     { titre: 'Méthode ADEME', texte: 'Calcul avec la Base Empreinte de l’ADEME, preuve chaque mois' },
   ],
@@ -30,7 +31,7 @@ export const HERO = {
 
 export const EXCLUSIVITE = {
   eyebrow: "L'Exclusivité",
-  titre: 'Un procédé breveté qui passe de l’estimation à la preuve.',
+  titre: 'Un procédé exclusif, sous demande de brevet, qui passe de l’estimation à la preuve.',
   texte:
     "La plupart des outils carbone calculent à partir de moyennes et de déclarations. IZVAL part de la donnée réelle de chaque activité et ne compte que la réduction démontrée. Ce procédé fait l'objet d'une demande de brevet déposée à l'INPI en octobre 2026.",
   etapes: [
@@ -246,10 +247,10 @@ export const PROFILS = [
     nom: 'Partenaires Tech & Intégrateurs',
     court: 'Partenaire Tech',
     icone: 'Plug',
-    titre: 'La brique brevetée de preuve carbone, à intégrer dans vos solutions.',
+    titre: 'La brique de preuve carbone, sous demande de brevet, à intégrer dans vos solutions.',
     points: [
       { titre: 'API d’intégration', texte: 'Une interface pensée pour se brancher sur les caisses, ERP, plateformes énergie et outils métiers que vos clients utilisent déjà.' },
-      { titre: 'Brique brevetée sous licence', texte: 'Ajoutez la preuve de réduction à votre offre sans réinventer la méthode, dans le cadre d’une licence.' },
+      { titre: 'Une brique sous licence', texte: 'Ajoutez la preuve de réduction à votre offre sans réinventer la méthode, dans le cadre d’une licence.' },
       { titre: 'Sécurité dès la conception', texte: 'Données chiffrées, accès au strict nécessaire, consentement explicite pour les données de compteurs.' },
     ],
     cta: 'Devenir partenaire intégrateur',
@@ -262,7 +263,7 @@ export const PROFILS = [
     titre: 'Un actif de propriété intellectuelle au cœur d’une transition portée par la réglementation.',
     points: [
       { titre: 'Un besoin qui s’impose', texte: 'Les obligations de reporting et les attentes des clients poussent toutes les entreprises vers une donnée carbone vérifiable.' },
-      { titre: 'Une avance protégée', texte: 'Une demande de brevet déposée à l’INPI en octobre 2026 protège le procédé au cœur du modèle.' },
+      { titre: 'Une avance protégée', texte: 'Une demande de brevet, déposée à l’INPI en octobre 2026, porte sur le procédé au cœur du modèle.' },
       { titre: 'Un modèle extensible', texte: 'Une même infrastructure, déployée d’abord à Paris dans la restauration, conçue pour s’étendre secteur par secteur.' },
     ],
     cta: 'Recevoir la présentation sous NDA',

@@ -10,7 +10,7 @@ export default function Profils({ onChoisir }) {
   const [id, setId] = useState(PROFILS[0].id)
   const p = PROFILS.find((x) => x.id === id)
   return (
-    <section id="profils" className="relative py-24 sm:py-32">
+    <section id="profils" className="clair relative py-24 sm:py-32">
       <div className="container-iz">
         <EnTete eyebrow="Votre Profil" titre="Ce qu’IZVAL change pour vous." texte="Quatre profils, quatre manières de tirer parti du procédé." centre />
         <div role="tablist" aria-label="Profils" className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-2 rounded-3xl border border-white/10 bg-white/[0.03] p-2">

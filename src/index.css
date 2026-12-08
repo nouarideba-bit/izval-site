@@ -54,3 +54,26 @@ input[type='range'] { -webkit-appearance: none; appearance: none; height: 6px; b
 input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 4px solid #00E676; box-shadow: 0 0 18px rgba(0,230,118,.6); cursor: pointer; }
 input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 4px solid #00E676; cursor: pointer; }
 select.champ option { background: #0E1316; color: #fff; }
+
+/* Sections claires : alternance clair / sombre pour aérer la page.
+   Ajouter la classe « clair » sur une <section> suffit : les couleurs pensées pour le fond nuit
+   y sont remplacées par leurs équivalents lisibles sur fond clair (contrastes WCAG AA). */
+.clair { background: #F5F7F4; color: #0B1215; }
+.clair .titre, .clair .text-white, .clair .hover\:text-white:hover { color: #0B1215; }
+.clair .texte, .clair .text-brume { color: #475569; }
+.clair .text-platine { color: #334155; }
+.clair .text-slate-400, .clair .text-slate-500, .clair .text-slate-600 { color: #64748B; }
+.clair .text-emeraude, .clair .eyebrow { color: #047857; }
+.clair .text-or, .clair .eyebrow.\!text-or { color: #B45309 !important; }
+.clair .bg-emeraude.h-px { background: #047857; }
+.clair .border-white\/10, .clair .border-white\/15, .clair .border-white\/20 { border-color: rgba(11,18,21,.10); }
+.clair .hover\:border-white\/25:hover { border-color: rgba(11,18,21,.25); }
+.clair .glass, .clair .bg-white\/\[0\.03\], .clair .bg-white\/\[0\.04\], .clair .bg-white\/5 {
+  background: #FFFFFF; border-color: rgba(11,18,21,.08); box-shadow: 0 1px 2px rgba(11,18,21,.04), 0 12px 32px -16px rgba(11,18,21,.12);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.clair .bg-white\/10 { background: rgba(11,18,21,.06); }
+.clair .grad-em { background: linear-gradient(100deg, #047857, #059669 60%, #0F766E); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.clair .grad-or { background: linear-gradient(100deg, #B45309, #D97706 50%, #B45309); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.clair .btn-ghost { border-color: rgba(11,18,21,.15); background: #FFFFFF; color: #0B1215; }
+.clair ::selection { color: #0B1215; }

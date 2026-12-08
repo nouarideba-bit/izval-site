@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { HERO } from '../data/contenu'
 
-// Schéma vivant : des flux bruts entrent dans le Noyau Breveté et ressortent en donnée carbone propre.
+// Schéma vivant : des flux bruts entrent dans le noyau du procédé (brevet en cours) et ressortent en donnée carbone propre.
 // Deux mises en page : horizontale (ordinateur) et verticale (mobile), mêmes éléments.
 const H = {
   vb: '0 0 900 520', c: [440, 260],
@@ -44,7 +44,7 @@ function Schema({ L, vertical }) {
   const cOut = vertical ? [cx, cy + 92] : [cx + 92, cy]
   return (
     <svg viewBox={L.vb} className="h-auto w-full" role="img"
-      aria-label="Schéma : les flux bruts de l'industrie, du transport, du numérique et du bâtiment entrent dans le Noyau Breveté et ressortent en donnée carbone mesurée à la source, comparée à sa référence et calculée selon la méthode ADEME.">
+      aria-label="Schéma : les flux bruts de l'industrie, du transport, du numérique et du bâtiment entrent dans le noyau du procédé (brevet en cours) et ressortent en donnée carbone mesurée à la source, comparée à sa référence et calculée selon la méthode ADEME.">
       <defs>
         <radialGradient id={`gc${vertical}`} cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#FBBF24" stopOpacity=".35" />
@@ -97,8 +97,9 @@ function Schema({ L, vertical }) {
         animate={{ scale: [1, 1.04, 1] }} transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
         style={{ originX: `${cx}px`, originY: `${cy}px` }}
       />
-      <text x={cx} y={cy - 4} textAnchor="middle" fontSize="13" fontWeight="600" letterSpacing="2" fill="#FBBF24" fontFamily="'Space Grotesk', sans-serif">NOYAU</text>
-      <text x={cx} y={cy + 15} textAnchor="middle" fontSize="13" fontWeight="600" letterSpacing="2" fill="#E2E8F0" fontFamily="'Space Grotesk', sans-serif">BREVETÉ</text>
+      <text x={cx} y={cy - 8} textAnchor="middle" fontSize="13" fontWeight="600" letterSpacing="2" fill="#FBBF24" fontFamily="'Space Grotesk', sans-serif">NOYAU</text>
+      <text x={cx} y={cy + 8} textAnchor="middle" fontSize="10" fontWeight="600" letterSpacing="1.5" fill="#E2E8F0" fontFamily="'Space Grotesk', sans-serif">BREVET</text>
+      <text x={cx} y={cy + 21} textAnchor="middle" fontSize="10" fontWeight="600" letterSpacing="1.5" fill="#E2E8F0" fontFamily="'Space Grotesk', sans-serif">EN COURS</text>
 
       {L.ins.map(([x, y], i) => <Pastille key={i} x={x} y={y} w={L.inW} texte={HERO.entrees[i]} />)}
       {L.outs.map(([x, y], i) => <Pastille key={i} x={x} y={y} w={L.outW} texte={HERO.sorties[i]} sortie />)}

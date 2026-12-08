@@ -12,7 +12,7 @@ export default function Secteurs() {
   const s = SECTEURS.find((x) => x.id === id)
   const Icone = ICONES_SECTEUR[s.icone]
   return (
-    <section id="secteurs" className="relative py-24 sm:py-32">
+    <section id="secteurs" className="clair relative py-24 sm:py-32">
       <div className="container-iz">
         <div className="grid items-center gap-6 lg:grid-cols-[1fr_0.9fr]">
         <EnTete eyebrow="Tous les Secteurs" titre="Une seule infrastructure. Chaque activité, mesurée à sa source."

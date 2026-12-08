@@ -4,7 +4,7 @@ import { EnTete, Reveal } from './ui'
 
 export default function Faq() {
   return (
-    <section id="faq" className="relative py-24 sm:py-28">
+    <section id="faq" className="clair relative py-24 sm:py-28">
       <div className="container-iz">
         <EnTete eyebrow={FAQ.eyebrow} titre={FAQ.titre} />
         <div className="mt-10 grid max-w-3xl gap-3">

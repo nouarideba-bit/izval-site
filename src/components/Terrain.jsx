@@ -24,7 +24,7 @@ function Clip({ c, i }) {
     <Reveal delay={i * 0.1}>
       <figure className="glass group overflow-hidden rounded-3xl">
         <div className="relative aspect-[4/3] overflow-hidden bg-nuit2">
-          <img src={`img/${c.id}.jpg`} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          <img src={`img/${c.id}.jpg`} alt={c.caps[0][3]} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
           {!erreur && (
             <video ref={v} muted loop playsInline preload="none" poster={`img/${c.id}.jpg`} onLoadedData={() => setPrete(true)} onError={() => setErreur(true)}
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${prete ? 'opacity-100' : 'opacity-0'}`} aria-label={`Vidéo : ${c.titre}`} />
