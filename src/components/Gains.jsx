@@ -13,7 +13,7 @@ const RAMPE = [0, 0.35, 0.6, 0.8, 0.9, 1, 1, 1, 1, 1, 1, 1]
 const JALONS = {
   1: 'Référence du site scellée',
   2: 'Données captées, zéro saisie',
-  3: 'Première réduction vérifiée par un tiers',
+  3: 'Première réduction prouvée',
   6: 'Les clients récompensés reviennent',
   9: 'Rapport de durabilité alimenté automatiquement',
   12: 'Une année de réduction prouvée',

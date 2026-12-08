@@ -59,7 +59,7 @@ function Visuel({ actif }) {
         </div>
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
           <div className="text-brume">Réduction</div>
-          <div className="mt-1 font-display font-semibold text-emeraude">{actif === 3 ? 'Valorisée' : actif === 2 ? 'Vérifiée par un tiers' : 'À démontrer'}</div>
+          <div className="mt-1 font-display font-semibold text-emeraude">{actif === 3 ? 'Valorisée' : actif === 2 ? 'Calculée selon l’ADEME' : 'À démontrer'}</div>
         </div>
       </div>
       <p className="mt-4 text-xs text-slate-500">Illustration du principe, sans données réelles.</p>

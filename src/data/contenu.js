@@ -1,6 +1,7 @@
 // Tout le texte du site, en un seul endroit, pour le relire et le corriger facilement.
 // Règles de contenu public : « procédé breveté » (demande déposée, non délivrée),
-// « vérifiée par un tiers » (jamais « certifiée »), aucun chiffre de marché inventé,
+// pas de « vérifiée par un tiers » tant qu'aucun vérificateur indépendant n'est engagé (l'ADEME publie
+// la Base Empreinte, elle ne vérifie pas les réductions des entreprises), jamais « certifiée », aucun chiffre de marché inventé,
 // aucun détail de l'algorithme ni des revendications.
 
 // Adresse qui reçoit les demandes du formulaire : à confirmer par adam.
@@ -19,7 +20,7 @@ export const HERO = {
   sousTitre:
     'IZVAL se branche sur votre caisse, vos factures et vos compteurs, mesure votre empreinte réelle et récompense vos clients quand elle baisse.',
   entrees: ['Industrie', 'Transport', 'Numérique', 'Bâtiment'],
-  sorties: ['Mesurée à la source', 'Comparée à sa référence', 'Vérifiée par un tiers'],
+  sorties: ['Mesurée à la source', 'Comparée à sa référence', 'Calculée selon l’ADEME'],
   preuves: [
     { titre: 'Procédé breveté', texte: "Demande de brevet déposée à l'INPI en octobre 2026" },
     { titre: 'Zéro saisie', texte: 'La donnée arrive seule, depuis les outils déjà en place' },
@@ -43,13 +44,13 @@ export const EXCLUSIVITE = {
       n: '02',
       titre: 'Comparée à sa propre référence',
       texte:
-        'Les émissions sont calculées avec les facteurs de la Base Empreinte de l’ADEME, puis chaque site est comparé à sa propre histoire, scellée avant la première mesure, et non à une moyenne nationale. Seul l’écart réel compte.',
+        'Chaque site est comparé à sa propre histoire, scellée avant la première mesure, et non à une moyenne nationale. Seul l’écart réel compte.',
     },
     {
       n: '03',
-      titre: 'Vérifiée par un tiers',
+      titre: 'Calculée selon la méthode ADEME',
       texte:
-        'Un vérificateur indépendant contrôle la réduction avant toute valorisation. Les incertitudes sont décomptées, jamais ajoutées.',
+        'Les émissions sont calculées avec les facteurs de la Base Empreinte de l’ADEME, la base publique de référence en France : un calcul transparent et reproductible. Les incertitudes sont décomptées, jamais ajoutées.',
     },
     {
       n: '04',
@@ -209,7 +210,7 @@ export const SECURITE = {
     { icone: 'Lock', titre: 'Données chiffrées', texte: 'Chiffrées en transit et au repos, accessibles au strict nécessaire.' },
     { icone: 'Fingerprint', titre: 'Référence scellée', texte: 'La référence de chaque site est horodatée avant la première mesure : impossible de la retoucher après coup.' },
     { icone: 'UserCheck', titre: 'Consentement explicite', texte: 'Les données de compteurs et de paiement ne sont lues qu’avec l’accord de leur titulaire, conformément au RGPD.' },
-    { icone: 'ScanSearch', titre: 'Contrôle indépendant', texte: 'Un vérificateur tiers contrôle la réduction avant toute valorisation.' },
+    { icone: 'ScanSearch', titre: 'Méthode publique', texte: 'Facteurs d’émission de la Base Empreinte de l’ADEME : chaque chiffre est traçable jusqu’à sa source et recalculable.' },
   ],
 }
 
@@ -223,7 +224,7 @@ export const PROFILS = [
     points: [
       { titre: 'Collecte automatisée pour la CSRD', texte: 'Conçu pour alimenter le reporting de durabilité avec une donnée traçable jusqu’à sa source, sans campagne de collecte manuelle.' },
       { titre: 'Pilotage multi-sites', texte: 'Chaque site comparé à sa propre référence : vous voyez où la réduction est réelle, et où elle ne l’est pas encore.' },
-      { titre: 'Avantage concurrentiel', texte: 'Une réduction vérifiée par un tiers à présenter à vos clients, vos donneurs d’ordre et vos financeurs.' },
+      { titre: 'Avantage concurrentiel', texte: 'Une réduction mesurée, traçable jusqu’à sa source et calculée selon la méthode ADEME, à présenter à vos clients, vos donneurs d’ordre et vos financeurs.' },
     ],
     cta: 'Demander une démonstration privée',
   },
@@ -275,7 +276,7 @@ export const COMPARATIF = {
     { critere: 'Origine de la donnée', ancien: 'Moyennes sectorielles et estimations', nouveau: 'Captée à la source, dans les systèmes existants' },
     { critere: 'Fréquence', ancien: 'Un bilan par an', nouveau: 'Une mesure chaque mois' },
     { critere: 'Point de comparaison', ancien: 'Une moyenne nationale', nouveau: 'La propre référence scellée de chaque site' },
-    { critere: 'Preuve', ancien: 'Déclarative', nouveau: 'Vérifiée par un tiers indépendant' },
+    { critere: 'Preuve', ancien: 'Déclarative', nouveau: 'Mesurée, traçable, calculée selon la Base Empreinte de l’ADEME' },
     { critere: 'Effort demandé', ancien: 'Tableurs, relances, consultants', nouveau: 'Zéro saisie' },
     { critere: 'Incertitude', ancien: 'Rarement affichée', nouveau: 'Décomptée avant toute valorisation' },
     { critere: 'Résultat', ancien: 'Un coût de conformité', nouveau: 'Une réduction prouvée qui crée de la valeur' },
@@ -295,7 +296,7 @@ export const TERRAIN = {
       caps: [
         [0, 3.4, '1 · Mesurer', 'Fin de service : le bac de biodéchets part sur la balance.'],
         [3.4, 6.8, 'Zéro saisie', 'La balance connectée envoie le poids en temps réel. Caisse, factures et compteurs suivent seuls.'],
-        [6.8, 99, 'Ce que gagne l’établissement', 'Sa réduction est prouvée chaque mois face à sa propre référence, et vérifiée par un tiers.'],
+        [6.8, 99, 'Ce que gagne l’établissement', 'Sa réduction est prouvée chaque mois face à sa propre référence, calculée selon la méthode ADEME.'],
       ],
     },
     {
@@ -314,7 +315,7 @@ export const TERRAIN = {
       gain: 'Pour les entreprises',
       caps: [
         [0, 5, '3 · Faire réseau', 'Les unités gagnées ici se dépensent dans tout le réseau IZVAL.'],
-        [5, 99, 'Ce que gagnent les entreprises', 'Chaque euro financé repose sur une réduction vérifiée. Les établissements gagnent des clients qui reviennent.'],
+        [5, 99, 'Ce que gagnent les entreprises', 'Chaque euro financé repose sur une réduction mesurée et prouvée. Les établissements gagnent des clients qui reviennent.'],
       ],
     },
   ],
@@ -351,14 +352,14 @@ export const GAINS = {
     { icone: 'Clock', titre: 'Du temps rendu aux équipes', texte: 'Fini les campagnes de collecte, les tableurs et les relances : la donnée arrive seule, depuis les outils déjà en place.' },
     { icone: 'FileCheck2', titre: 'Un reporting prêt à l’emploi', texte: 'Une donnée traçable jusqu’à sa source, conçue pour la CSRD, les bilans carbone et les questionnaires des donneurs d’ordre.' },
     { icone: 'Users', titre: 'Des clients fidélisés', texte: 'Les clients sont récompensés quand l’entreprise réduit son empreinte. Ils reviennent, et recommandent les établissements du réseau IZVAL.' },
-    { icone: 'ShieldCheck', titre: 'Une preuve qui ouvre des portes', texte: 'Une réduction vérifiée par un tiers, à présenter à une banque, un assureur ou dans un appel d’offres, avec votre accord.' },
+    { icone: 'ShieldCheck', titre: 'Une preuve qui ouvre des portes', texte: 'Une réduction mesurée et traçable, à présenter à une banque, un assureur ou dans un appel d’offres, avec votre accord.' },
     { icone: 'Gem', titre: 'Une réduction qui prend de la valeur', texte: 'La réduction prouvée peut être soutenue par des financeurs partenaires : l’effort de l’entreprise devient un actif, plus seulement un coût.' },
   ],
   calcul: {
     titre: 'Calculez vos gains, sur vos propres chiffres',
     texte: 'Entrez vos dépenses annuelles et l’objectif de réduction. Le calcul reste sur votre écran : rien n’est envoyé.',
     avertissement:
-      'Calcul indicatif réalisé sur les chiffres que vous saisissez. Il ne constitue pas une promesse de résultat : la réduction réelle est mesurée site par site, puis vérifiée par un tiers.',
+      'Calcul indicatif réalisé sur les chiffres que vous saisissez. Il ne constitue pas une promesse de résultat : la réduction réelle est mesurée site par site, à partir des données réelles de chaque établissement.',
   },
 }
 
@@ -369,7 +370,7 @@ export const MENTIONS = {
     'IZVAL SAS, société par actions simplifiée en cours d’immatriculation au registre du commerce et des sociétés de Paris.',
     'Siège social : 58, rue de Ponthieu, 75008 Paris, France.',
     `Contact : ${CONTACT_EMAIL}`,
-    'Directeur de la publication : Nouari DEBA, Président.',
+    'Directeur de la publication : IZVAL SAS, représentée par son Président.',
   ],
   hebergeur: [
     'OVH SAS, 2, rue Kellermann, 59100 Roubaix, France.',
@@ -438,7 +439,7 @@ export const FAQ = {
     },
     {
       q: 'Quelle méthode de calcul IZVAL utilise-t-il ?',
-      r: 'Les émissions sont calculées avec les facteurs d’émission de la Base Empreinte de l’ADEME, la base de données publique de référence en France. Chaque site est comparé à sa propre référence, scellée avant la première mesure, et la réduction est contrôlée par un vérificateur indépendant avant toute valorisation.',
+      r: 'Les émissions sont calculées avec les facteurs d’émission de la Base Empreinte de l’ADEME, la base de données publique de référence en France. Chaque site est comparé à sa propre référence, scellée avant la première mesure : seule la réduction réellement mesurée est comptée.',
     },
     {
       q: 'Les données IZVAL sont-elles utilisables pour la CSRD, le BEGES et les questionnaires des donneurs d’ordre ?',
@@ -446,7 +447,7 @@ export const FAQ = {
     },
     {
       q: 'Comment fonctionne la récompense des clients ?',
-      r: 'Quand un établissement prouve sa réduction, ses clients sont récompensés au moment du paiement par carte, sans application à installer. Ces récompenses sont financées par des partenaires, comme des grossistes et de grandes marques, qui soutiennent les réductions vérifiées. Les clients les utilisent dans tous les établissements du réseau IZVAL.',
+      r: 'Quand un établissement prouve sa réduction, ses clients sont récompensés au moment du paiement par carte, sans application à installer. Ces récompenses sont financées par des partenaires, comme des grossistes et de grandes marques, qui soutiennent les réductions prouvées. Les clients les utilisent dans tous les établissements du réseau IZVAL.',
     },
   ],
 }

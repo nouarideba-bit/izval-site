@@ -44,7 +44,7 @@ function Schema({ L, vertical }) {
   const cOut = vertical ? [cx, cy + 92] : [cx + 92, cy]
   return (
     <svg viewBox={L.vb} className="h-auto w-full" role="img"
-      aria-label="Schéma : les flux bruts de l'industrie, du transport, du numérique et du bâtiment entrent dans le Noyau Breveté et ressortent en donnée carbone mesurée à la source, comparée à sa référence et vérifiée par un tiers.">
+      aria-label="Schéma : les flux bruts de l'industrie, du transport, du numérique et du bâtiment entrent dans le Noyau Breveté et ressortent en donnée carbone mesurée à la source, comparée à sa référence et calculée selon la méthode ADEME.">
       <defs>
         <radialGradient id={`gc${vertical}`} cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#FBBF24" stopOpacity=".35" />

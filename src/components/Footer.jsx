@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="container-iz flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
           <Logo className="h-8" />
-          <p className="mt-4 text-sm leading-relaxed text-brume">La donnée carbone de chaque activité, captée à la source, vérifiée par un tiers, transformée en valeur.</p>
+          <p className="mt-4 text-sm leading-relaxed text-brume">La donnée carbone de chaque activité, captée à la source, calculée selon la méthode ADEME, transformée en valeur.</p>
         </div>
         <nav aria-label="Pied de page" className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm">
           {NAV.map((n) => <a key={n.id} href={`#${n.id}`} className="text-brume hover:text-white">{n.label}</a>)}
