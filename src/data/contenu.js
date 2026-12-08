@@ -397,15 +397,24 @@ export const COUT_MESURE = {
   eyebrow: 'Votre profil, votre bilan',
   titre: 'Votre bilan carbone aujourd’hui. Et ce qu’IZVAL change dès le premier mois.',
   texte:
-    'Choisissez votre profil : comment vous faites votre bilan aujourd’hui, ce qu’IZVAL vous apporte concrètement, et ce que ça coûte, avec des repères publics prudents.',
+    'Choisissez votre profil : ce que la loi vous impose et ce que vous risquez, comment vous faites votre bilan aujourd’hui, ce qu’IZVAL vous apporte concrètement, et ce que ça coûte.',
   types: [
     {
       id: 'tpe', nom: 'TPE & commerce', sites: 1, bilan: 2000,
       repere: 'Plateforme logicielle : 2 000 à 5 000 €, collecte et saisie faites par vos équipes.',
       source: 'Mission Transition Écologique',
       accroche: 'Le premier pas sans effort, pour moins d’un euro par jour.',
+      obligations: [
+        { titre: 'Tri à la source des déchets et des biodéchets',
+          detail: 'Obligatoire pour tous les professionnels : biodéchets depuis le 1er janvier 2024 (loi AGEC), papier, carton, plastique, métal, verre, bois et textile par flux séparés.',
+          sanction: 'Jusqu’à 150 000 € d’amende administrative après mise en demeure (code de l’environnement, art. L. 541-3).' },
+        { titre: 'Décret tertiaire (dès 1 000 m²)',
+          detail: 'Bâtiments ou surfaces tertiaires d’au moins 1 000 m², même cumulées dans un centre commercial : consommations à déclarer chaque année sur OPERAT et à réduire par paliers.',
+          sanction: 'Publication du nom de l’entreprise (« name and shame ») et jusqu’à 7 500 € d’amende par manquement.' },
+      ],
+      obligationsIzval: 'La pesée des biodéchets et les factures de collecte sont archivées chaque mois : la trace du tri est prête en cas de contrôle.',
       aujourdhui: [
-        'Le plus souvent, aucun bilan : pas d’obligation légale, ni le temps ni le budget pour un cabinet.',
+        'Le plus souvent, aucun bilan carbone : il n’est pas obligatoire à cette taille, et ni le temps ni le budget ne suivent pour un cabinet.',
         'Quand un client, une banque ou un grossiste le demande : un calculateur en ligne rempli à la main, à partir de moyennes.',
         'Les factures d’énergie, d’achats et de déchets s’empilent, sans savoir où agir.',
       ],
@@ -420,6 +429,18 @@ export const COUT_MESURE = {
       repere: 'Bilan complet en cabinet : environ 10 000 €, ou 6 000 € HT après l’aide de 40 % du Diag Décarbon’Action.',
       source: 'Mission Transition Écologique, Bpifrance',
       accroche: 'Le bilan que vos clients réclament, tenu à jour chaque mois.',
+      obligations: [
+        { titre: 'Tri à la source des déchets et des biodéchets',
+          detail: 'Obligatoire pour tous les professionnels : biodéchets depuis le 1er janvier 2024 (loi AGEC), papier, carton, plastique, métal, verre, bois et textile par flux séparés.',
+          sanction: 'Jusqu’à 150 000 € d’amende administrative après mise en demeure (code de l’environnement, art. L. 541-3).' },
+        { titre: 'Décret tertiaire (dès 1 000 m²)',
+          detail: 'Bâtiments ou surfaces tertiaires d’au moins 1 000 m², même cumulées dans un centre commercial : consommations à déclarer chaque année sur OPERAT et à réduire par paliers.',
+          sanction: 'Publication du nom de l’entreprise (« name and shame ») et jusqu’à 7 500 € d’amende par manquement.' },
+        { titre: 'Audit énergétique (dès 2,75 GWh par an)',
+          detail: 'Depuis la loi du 30 avril 2025, l’obligation dépend de la consommation, plus de l’effectif : audit tous les 4 ans, premier audit dû au 11 octobre 2026 ; système de management de l’énergie certifié au-delà de 23,6 GWh, d’ici le 11 octobre 2027.',
+          sanction: 'Sanction administrative prévue par le code de l’énergie (art. L. 233-4).' },
+      ],
+      obligationsIzval: 'Compteurs et factures d’énergie suivis mois par mois : la donnée de vos déclarations OPERAT et de votre audit énergétique est déjà là.',
       aujourdhui: [
         'Un bilan volontaire, souvent fait avec un cabinet ou le Diag Décarbon’Action de Bpifrance, quand un donneur d’ordre ou un appel d’offres l’exige.',
         'Des semaines à rassembler factures et tableurs, une fois par an au mieux.',
@@ -436,6 +457,18 @@ export const COUT_MESURE = {
       repere: 'En cabinet : 10 000 à 30 000 € HT selon le nombre de sites et la profondeur du scope 3.',
       source: 'Ordre de grandeur constaté en 2026 (Projet Celsius)',
       accroche: 'Fini la campagne de collecte : chaque site mesuré, chaque mois.',
+      obligations: [
+        { titre: 'Bilan GES réglementaire (BEGES), au-delà de 500 salariés',
+          detail: 'Bilan des émissions à publier tous les 4 ans sur la plateforme de l’ADEME, avec un plan de transition chiffré.',
+          sanction: 'Jusqu’à 50 000 € d’amende, 100 000 € en cas de récidive (code de l’environnement, art. L. 229-25).' },
+        { titre: 'Décret tertiaire (dès 1 000 m²)',
+          detail: 'Bâtiments ou surfaces tertiaires d’au moins 1 000 m², même cumulées dans un centre commercial : consommations à déclarer chaque année sur OPERAT et à réduire par paliers.',
+          sanction: 'Publication du nom de l’entreprise (« name and shame ») et jusqu’à 7 500 € d’amende par manquement.' },
+        { titre: 'Audit énergétique (dès 2,75 GWh par an)',
+          detail: 'Depuis la loi du 30 avril 2025, l’obligation dépend de la consommation, plus de l’effectif : audit tous les 4 ans, premier audit dû au 11 octobre 2026 ; système de management de l’énergie certifié au-delà de 23,6 GWh, d’ici le 11 octobre 2027.',
+          sanction: 'Sanction administrative prévue par le code de l’énergie (art. L. 233-4).' },
+      ],
+      obligationsIzval: 'Chaque site suivi chaque mois : le BEGES, les déclarations OPERAT et l’audit énergétique partent d’une donnée déjà traçable, sans campagne de collecte.',
       aujourdhui: [
         'Au-delà de 500 salariés, un bilan GES réglementaire (BEGES) à publier tous les 4 ans sur la plateforme de l’ADEME, avec un plan de transition.',
         'Une campagne de collecte site par site : chaque responsable remplit son tableur, le siège consolide et relance.',
@@ -452,6 +485,18 @@ export const COUT_MESURE = {
       repere: 'Au-delà de 500 salariés, bilan réglementaire (BEGES) obligatoire, amende jusqu’à 50 000 € en cas de manquement. Aucun barème public : nous retenons la borne haute des repères publics pour plusieurs sites.',
       source: 'Code de l’environnement, art. L. 229-25 ; Projet Celsius',
       accroche: 'De l’estimation à la preuve, sur tout le périmètre.',
+      obligations: [
+        { titre: 'Rapport de durabilité CSRD (1 000 salariés et 450 M€)',
+          detail: 'Émissions des trois scopes à publier chaque année dans le rapport de durabilité, certifié par un auditeur.',
+          sanction: 'Manquements sanctionnés par le code de commerce, en plus du BEGES et de ses amendes.' },
+        { titre: 'Bilan GES réglementaire (BEGES), au-delà de 500 salariés',
+          detail: 'Bilan des émissions à publier tous les 4 ans sur la plateforme de l’ADEME, avec un plan de transition chiffré.',
+          sanction: 'Jusqu’à 50 000 € d’amende, 100 000 € en cas de récidive (code de l’environnement, art. L. 229-25).' },
+        { titre: 'Décret tertiaire (dès 1 000 m²)',
+          detail: 'Bâtiments ou surfaces tertiaires d’au moins 1 000 m², même cumulées dans un centre commercial : consommations à déclarer chaque année sur OPERAT et à réduire par paliers.',
+          sanction: 'Publication du nom de l’entreprise (« name and shame ») et jusqu’à 7 500 € d’amende par manquement.' },
+      ],
+      obligationsIzval: 'Une donnée traçable jusqu’à sa source, site par site, pour alimenter le rapport de durabilité, le BEGES et les déclarations OPERAT de tout le parc.',
       aujourdhui: [
         'Un BEGES tous les 4 ans et, au-delà de 1 000 salariés et 450 M€ de chiffre d’affaires, un reporting de durabilité CSRD (seuils fixés par la directive Omnibus I de 2026).',
         'Cabinets et plateformes alimentés par des centaines de contributeurs, puis revus par les auditeurs.',
@@ -464,6 +509,8 @@ export const COUT_MESURE = {
       ],
     },
   ],
+  obligationsNote:
+    'IZVAL ne vous dispense d’aucune obligation : il vous donne la donnée et la trace pour y répondre. Situation au 8 décembre 2026, information générale qui ne remplace pas un conseil juridique.',
   avertissement:
     'Repères publics de prix d’un bilan carbone, sans barème officiel ; le prix le plus bas de chaque fourchette est retenu (pour un grand groupe, faute de barème, la borne haute des repères multi-sites). Le temps passé par vos équipes à collecter les données n’est pas compté, ce qui avantage le bilan classique.',
 }

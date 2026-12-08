@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowDown, CalendarDays, Camera, Check, Sparkles, X } from 'lucide-react'
+import { AlertTriangle, ArrowDown, CalendarDays, Camera, Check, Scale, Sparkles, X } from 'lucide-react'
 import { COUT_MESURE, PRIX_IZVAL_MOIS, PRIX_PUBLIC } from '../data/contenu'
 import { EnTete, ease, euros, nombre } from './ui'
 
@@ -37,6 +37,24 @@ export default function CoutMesure() {
           onChange={(e) => setSites((s) => ({ ...s, [id]: Math.max(1, Math.min(5000, Number(e.target.value) || 1)) }))}
           className="champ !w-28 !py-2 text-center" />
       </div>
+
+      <AnimatePresence mode="wait">
+        <motion.section key={`loi-${id}`} aria-label="Vos obligations légales" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4, ease }}
+          className="mt-5 rounded-3xl border border-or/40 bg-or/[0.06] p-6 sm:p-8">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-or"><Scale size={15} /> Ce que la loi vous impose, et ce que vous risquez</div>
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            {type.obligations.map((o) => (
+              <div key={o.titre} className="rounded-2xl border border-white/10 bg-nuit/60 p-5">
+                <div className="font-display text-lg font-semibold leading-snug text-white">{o.titre}</div>
+                <p className="mt-2 text-sm leading-relaxed text-brume">{o.detail}</p>
+                <p className="mt-3 flex gap-2 text-sm font-medium leading-snug text-or"><AlertTriangle size={16} className="mt-0.5 shrink-0" />{o.sanction}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 flex gap-2.5 text-sm leading-relaxed text-platine"><Check size={18} className="mt-0.5 shrink-0 text-emeraude" /><span><span className="font-semibold text-emeraude">Avec IZVAL, chaque mois et sans saisie, vous avez la donnée et les preuves que ces obligations exigent.</span> {type.obligationsIzval}</span></p>
+          <p className="mt-2 text-xs leading-relaxed text-slate-500">{COUT_MESURE.obligationsNote}</p>
+        </motion.section>
+      </AnimatePresence>
 
       <AnimatePresence mode="wait">
         <motion.div key={id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4, ease }}
